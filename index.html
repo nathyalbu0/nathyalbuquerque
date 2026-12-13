@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Portfólio multidisciplinar reunindo projetos de comunicação, social media, fotografia, design e desenvolvimento web." />
+    <meta name="theme-color" content="#09090B" />
+    <!-- Open Graph / compartilhamento profissional (WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Nathaly Albuquerque — Portfólio" />
+    <meta property="og:title" content="Nathaly Albuquerque — Comunicação, Design &amp; Tecnologia" />
+    <meta property="og:description" content="Portfólio multidisciplinar reunindo projetos de comunicação, social media, fotografia, design e desenvolvimento web." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Nathaly Albuquerque — Comunicação, Design &amp; Tecnologia" />
+    <meta name="twitter:description" content="Portfólio multidisciplinar reunindo projetos de comunicação, social media, fotografia, design e desenvolvimento web." />
+    <link rel="icon" href="data:," />
+    <title>Nathaly Albuquerque — Comunicação, Design &amp; Tecnologia</title>
+    <!-- Colagem das 40 fotos do Beleza que Empodera: a capa do card
+         pré-carrega sempre; a entrada do Ato 00 pré-carrega só a
+         variante da proporção da tela, para a abertura do projeto
+         já nascer completa, com a logo por cima -->
+    <link rel="preload" as="image" href="assets/imagens/beleza-que-empodera/colagem-capa.jpg" />
+    <link rel="preload" as="image" media="(max-aspect-ratio: 31/50)" href="assets/imagens/beleza-que-empodera/colagem-entrada-mobile.jpg" />
+    <link rel="preload" as="image" media="(min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/5)" href="assets/imagens/beleza-que-empodera/colagem-entrada-quadrada.jpg" />
+    <link rel="preload" as="image" media="(min-aspect-ratio: 7/5) and (max-aspect-ratio: 17/10)" href="assets/imagens/beleza-que-empodera/colagem-entrada-1610.jpg" />
+    <link rel="preload" as="image" media="(min-aspect-ratio: 17/10)" href="assets/imagens/beleza-que-empodera/colagem-entrada.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <!-- Textura grain global ultra-sutil + barra de progresso de leitura -->
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <main>
+      <!-- ================= HERO · editorial monocromático ================= -->
+      <section class="he" id="inicio" aria-label="Introdução — Nathaly Albuquerque">
+        <!-- Header minimalista -->
+        <header class="he-head">
+          <a class="he-brand" href="#inicio">Nathaly Albuquerque</a>
+          <nav class="he-nav" aria-label="Navegação principal">
+            <a class="he-roll" href="#projetos"><span class="rl">Projetos</span><span class="rl dup" aria-hidden="true">Projetos</span></a>
+            <a class="he-roll" href="#sobre"><span class="rl">Sobre</span><span class="rl dup" aria-hidden="true">Sobre</span></a>
+            <a class="he-roll" href="#contato"><span class="rl">Contato</span><span class="rl dup" aria-hidden="true">Contato</span></a>
+          </nav>
+        </header>
+
+        <!-- Headline monumental -->
+        <div class="he-main">
+          <div class="he-headline" id="heHeadline">
+            <h1 class="he-name" aria-label="Nathaly Albuquerque">
+              <span class="he-line" id="heLine1"><span class="he-mask d1"><span class="he-name-sans">Nathaly</span></span></span>
+              <span class="he-divider" aria-hidden="true"><span class="he-divider-in"></span></span>
+              <span class="he-line he-line-2" id="heLine2"><span class="he-mask d2"><span class="he-name-serif">Albuquerque</span></span></span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Base da dobra -->
+        <footer class="he-foot">
+          <div class="he-foot-in">
+            <div class="he-mask-sm d3"><div>
+              <p class="he-lede">Comunicação, design e experiências digitais. <span class="mut">Criando conteúdo, direção visual e projetos web que conectam marcas e pessoas.</span></p>
+            </div></div>
+            <div class="he-mask-sm d4"><div>
+              <a class="he-cta" href="#projetos">Explorar portfólio <span class="arr" aria-hidden="true">↓</span></a>
+            </div></div>
+          </div>
+        </footer>
+
+        <!-- Personagem 3D acenando com sorriso simples fechado,
+             maior e logo acima do link "Explorar portfólio", sem
+             moldura (decorativa; ela digitando no notebook fica
+             na seção Sobre). Vem por último na Hero para pintar
+             por cima das linhas divisórias, que passam por trás
+             dela; sem z-index para não isolar o mix-blend, e com
+             pointer-events:none para o link seguir clicável.
+             O vídeo roda sozinho em loop (autoplay, muted,
+             playsInline), acenando sem depender do scroll; só
+             a posição e a inclinação dela acompanham o parallax
+             da Hero. O arquivo é o trecho de sorriso fechado
+             do vídeo aprovado. Com movimento reduzido, o
+             script pausa o vídeo e fica o poster parado -->
+        <figure class="he-char" aria-hidden="true">
+          <span class="he-char-occlude"></span>
+          <video id="heroVideo" src="assets/videos/personagem/personagem-acenando.mp4" poster="assets/imagens/personagem/personagem-acenando-poster.webp" width="720" height="900" autoplay loop muted playsinline preload="metadata" tabindex="-1"></video>
+        </figure>
+      </section>
+
+      <!-- ================= MARQUEE CINÉTICO — Hero -> Sobre ================= -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-seq">
+            <span class="mq-sans">Social Media</span><span class="mq-dot">•</span>
+            <span class="mq-serif">Direção Visual</span><span class="mq-dot">•</span>
+            <span class="mq-sans">Front-End</span><span class="mq-dot">•</span>
+            <span class="mq-serif">Fotografia</span><span class="mq-dot">•</span>
+            <span class="mq-sans">UI/UX Design</span><span class="mq-dot">•</span>
+            <span class="mq-serif">Conteúdo Digital</span><span class="mq-dot">•</span>
+          </div>
+          <div class="marquee-seq">
+            <span class="mq-sans">Social Media</span><span class="mq-dot">•</span>
+            <span class="mq-serif">Direção Visual</span><span class="mq-dot">•</span>
+            <span class="mq-sans">Front-End</span><span class="mq-dot">•</span>
+            <span class="mq-serif">Fotografia</span><span class="mq-dot">•</span>
+            <span class="mq-sans">UI/UX Design</span><span class="mq-dot">•</span>
+            <span class="mq-serif">Conteúdo Digital</span><span class="mq-dot">•</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SOBRE · ETAPA 02 — componente editorial ================= -->
+      <section class="sobre" id="sobre" aria-label="Sobre — Nathaly Albuquerque">
+        <div class="sobre-in">
+          <div class="sobre-head reveal">
+            <span class="sobre-marker">01 — Sobre</span>
+          </div>
+
+          <div class="sobre-main">
+            <div class="sobre-portrait-wrap">
+              <figure class="sobre-portrait reveal" id="sobrePortrait">
+                <video id="sobreVideo" src="assets/videos/personagem/personagem-digitando.mp4" poster="assets/imagens/personagem/personagem-digitando-poster.webp" width="872" height="910" autoplay loop muted playsinline preload="metadata" aria-label="Personagem 3D estilizada de Nathaly Albuquerque, de blazer preto, camisa branca e argolas douradas, digitando no notebook"></video>
+              </figure>
+            </div>
+
+            <div class="sobre-copy">
+              <h2 class="sobre-title reveal">Atuação multidisciplinar entre <em>comunicação</em>, <em>criatividade</em> e <em>tecnologia</em>.</h2>
+              <div class="sobre-paras">
+                <p class="reveal">Sou Nathaly Albuquerque, profissional com atuação multidisciplinar entre tecnologia, comunicação e criatividade. Minha trajetória reúne experiências com produção de conteúdo, fotografia, design e desenvolvimento de soluções digitais.</p>
+                <p class="reveal">Atualmente, atuo como estagiária de Desenvolvimento de Sistemas na Procuradoria-Geral da República e também desenvolvo projetos independentes envolvendo sites, landing pages e experiências digitais.</p>
+                <p class="reveal">Gosto de explorar diferentes possibilidades, aprender novas tecnologias e transformar ideias em soluções que conectam pessoas e experiências.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sobre-areas">
+            <div class="sobre-areas-head reveal">
+              <span class="sobre-areas-label">Áreas de atuação</span>
+            </div>
+            <div class="sobre-areas-grid reveal" id="sobreAreasGrid">
+              <article class="sobre-area">
+                <span class="sobre-area-line" aria-hidden="true"><i></i></span>
+                <span class="sobre-area-num" aria-hidden="true">01</span>
+                <h3>Comunicação &amp; Conteúdo</h3>
+                <p>Estratégia digital, social media, narrativa visual e produção de conteúdo.</p>
+              </article>
+              <article class="sobre-area">
+                <span class="sobre-area-line" aria-hidden="true"><i></i></span>
+                <span class="sobre-area-num" aria-hidden="true">02</span>
+                <h3>Design &amp; Criatividade</h3>
+                <p>Identidade visual, direção de arte, fotografia e design de interfaces.</p>
+              </article>
+              <article class="sobre-area">
+                <span class="sobre-area-line" aria-hidden="true"><i></i></span>
+                <span class="sobre-area-num" aria-hidden="true">03</span>
+                <h3>Tecnologia &amp; Desenvolvimento</h3>
+                <p>Sites, landing pages interativas e experiências digitais sob medida.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJETOS · ETAPA 03 — Projetos Selecionados v2 (mídia rica) ================= -->
+      <section class="proj" id="projetos" aria-label="Projetos selecionados — Nathaly Albuquerque">
+        <div class="proj-head" data-pj>
+          <span class="proj-marker">02 — Projetos Selecionados</span>
+        </div>
+
+        <div class="proj-title-row" data-pj>
+          <h2 class="proj-title">Projetos <em>Selecionados</em></h2>
+          <div class="proj-filters" id="projFilters" role="tablist" aria-label="Filtrar projetos por área">
+            <button class="proj-filter is-active" type="button" role="tab" aria-selected="true" data-filter="Todos">Todos</button>
+            <button class="proj-filter" type="button" role="tab" aria-selected="false" data-filter="Social Media">Social Media</button>
+            <button class="proj-filter" type="button" role="tab" aria-selected="false" data-filter="Web &amp; Digital">Web &amp; Digital</button>
+            <span class="proj-filter-line" id="projFilterLine" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="proj-grid" id="projGrid">
+
+          <!-- 01 · BELEZA QUE EMPODERA — colagem das 40 fotos + logo, 4/5 -->
+          <article class="proj-item" data-pj data-cats="Social Media">
+            <button class="proj-card" type="button" data-open="beleza-que-empodera" aria-haspopup="dialog" aria-label="Abrir a experiência cinematográfica de Beleza que Empodera">
+              <span class="proj-cover proj-cover--beleza a45">
+                <span class="proj-cover-in">
+                  <img class="proj-cover-media" src="assets/imagens/beleza-que-empodera/colagem-capa.jpg" alt="Colagem com as 40 fotografias do ensaio Beleza que Empodera" loading="eager" />
+                  <span class="proj-collage-veil" aria-hidden="true"></span>
+                  <img class="proj-logo" src="assets/imagens/beleza-que-empodera/logo-beleza-que-empodera.png" alt="Logo oficial do projeto Beleza que Empodera" loading="lazy" />
+                  <span class="proj-cover-num" aria-hidden="true">01</span>
+                  <span class="proj-cover-label" aria-hidden="true">Branding, Social Media &amp; Fotografia</span>
+                </span>
+                <span class="proj-tag">Cinema • Scroll-Driven</span>
+                <span class="proj-open-hint" aria-hidden="true">Abrir experiência ↗</span>
+              </span>
+              <span class="proj-meta">
+                <span class="proj-meta-top">
+                  <span class="proj-name"><span class="idx" aria-hidden="true">01</span>Beleza que Empodera</span>
+                  <span class="proj-year">2026</span>
+                </span>
+                <span class="proj-role">Branding, Social Media &amp; Fotografia</span>
+                <span class="proj-summary">Projeto de impacto social em Ceilândia – DF, de capacitação em Tranças Afro e Corte de Cabelo com Finalização Afro. Criei a marca e a identidade visual, cuidei das redes sociais e da cobertura fotográfica.</span>
+                <span class="proj-deliv-line">Branding&nbsp;&nbsp;·&nbsp;&nbsp;Design Gráfico&nbsp;&nbsp;·&nbsp;&nbsp;Social Media&nbsp;&nbsp;·&nbsp;&nbsp;Fotografia</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 02 · EMPREENDEDORAS P.NORTE — protótipo/demo de site, vídeo, 16/10, coluna deslocada -->
+          <article class="proj-item is-offset" data-pj data-cats="Web &amp; Digital">
+            <button class="proj-card" type="button" data-open="empreendedoras-pnorte" aria-haspopup="dialog" aria-label="Abrir a experiência cinematográfica de Empreendedoras P.Norte">
+              <span class="proj-cover a1610">
+                <span class="proj-cover-in">
+                  <video class="proj-cover-media" src="assets/videos/empreendedoras-pnorte/emp-cover.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                </span>
+                <span class="proj-tag">Protótipo • Cinema</span>
+                <span class="proj-open-hint" aria-hidden="true">Abrir experiência ↗</span>
+              </span>
+              <span class="proj-meta">
+                <span class="proj-meta-top">
+                  <span class="proj-name"><span class="idx" aria-hidden="true">02</span>Empreendedoras P.Norte</span>
+                  <span class="proj-year">2026</span>
+                </span>
+                <span class="proj-role">Protótipo de Site · Web Design &amp; Front-End</span>
+                <span class="proj-summary">Demo de site criada como protótipo: um conceito de vitrine digital para apresentar os empreendimentos da rede do P.Norte.</span>
+                <span class="proj-deliv-line">Protótipo de Site&nbsp;&nbsp;·&nbsp;&nbsp;Web Design&nbsp;&nbsp;·&nbsp;&nbsp;Front-End&nbsp;&nbsp;·&nbsp;&nbsp;UI/UX</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 03 · HLTI TECNOLOGIA — protótipo de site institucional, vídeo, 16/10 -->
+          <article class="proj-item" data-pj data-cats="Web &amp; Digital">
+            <button class="proj-card" type="button" data-open="hlti-tecnologia" aria-haspopup="dialog" aria-label="Abrir a experiência cinematográfica de HLTI Tecnologia">
+              <span class="proj-cover a1610">
+                <span class="proj-cover-in">
+                  <video class="proj-cover-media" src="assets/videos/hlti-tecnologia/hlti-cover.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                </span>
+                <span class="proj-tag">Protótipo • Cinema</span>
+                <span class="proj-open-hint" aria-hidden="true">Abrir experiência ↗</span>
+              </span>
+              <span class="proj-meta">
+                <span class="proj-meta-top">
+                  <span class="proj-name"><span class="idx" aria-hidden="true">03</span>HLTI Tecnologia</span>
+                  <span class="proj-year">2026</span>
+                </span>
+                <span class="proj-role">Protótipo de Site Institucional · Web Design &amp; Front-End</span>
+                <span class="proj-summary">Protótipo demonstrativo de site institucional, com múltiplas páginas, ferramenta interativa de diagnóstico de TI e animações.</span>
+                <span class="proj-deliv-line">Protótipo Institucional&nbsp;&nbsp;·&nbsp;&nbsp;Múltiplas Páginas&nbsp;&nbsp;·&nbsp;&nbsp;Diagnóstico Interativo de TI&nbsp;&nbsp;·&nbsp;&nbsp;Animações Web</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 04 · CHURROS & SALGADOS — protótipo Aureo Churros, negócio da mãe, vídeo horizontal panorâmico 24/11 (proporção nativa, sem corte), coluna deslocada -->
+          <article class="proj-item is-offset" data-pj data-cats="Web &amp; Digital">
+            <button class="proj-card" type="button" data-open="churros-prototipo" aria-haspopup="dialog" aria-label="Abrir a experiência cinematográfica do protótipo de site Aureo Churros, de churros e salgados">
+              <span class="proj-cover proj-cover--churros a2411">
+                <span class="proj-cover-in">
+                  <video class="proj-cover-media" src="assets/videos/churros/churros-cover.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                </span>
+                <span class="proj-tag">Protótipo • Cinema</span>
+                <span class="proj-open-hint" aria-hidden="true">Abrir experiência ↗</span>
+              </span>
+              <span class="proj-meta">
+                <span class="proj-meta-top">
+                  <span class="proj-name"><span class="idx" aria-hidden="true">04</span>Churros &amp; Salgados</span>
+                  <span class="proj-year">2026</span>
+                </span>
+                <span class="proj-role">Protótipo de Site para Negócio Local de Comida</span>
+                <span class="proj-summary">Protótipo de site Aureo Churros para o negócio da minha mãe — churros como carro-chefe, com pastel e coxinha, cardápio e pedido pelo WhatsApp como conceito.</span>
+                <span class="proj-deliv-line">Protótipo de Site&nbsp;&nbsp;·&nbsp;&nbsp;Cardápio Digital (conceito)&nbsp;&nbsp;·&nbsp;&nbsp;Monte Seu Churro (conceito)&nbsp;&nbsp;·&nbsp;&nbsp;Pedido pelo WhatsApp (conceito)</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 05 · BOA VIZINHANÇA — página Beleza que Empodera construída e mantida por ela dentro do site do projeto, vídeo de navegação, 16/10 -->
+          <article class="proj-item" data-pj data-cats="Web &amp; Digital">
+            <button class="proj-card" type="button" data-open="boa-vizinhanca-beleza" aria-haspopup="dialog" aria-label="Abrir a experiência cinematográfica da página Beleza que Empodera no site do Boa Vizinhança">
+              <span class="proj-cover proj-cover--boaviz a1610">
+                <span class="proj-cover-in">
+                  <video class="proj-cover-media" src="assets/videos/boa-vizinhanca/bv-take1.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                  <span class="proj-cover-num" aria-hidden="true">05</span>
+                  <span class="proj-cover-label" aria-hidden="true">Página Web — Construção &amp; Manutenção</span>
+                </span>
+                <span class="proj-tag">Página Web • Cinema</span>
+                <span class="proj-open-hint" aria-hidden="true">Abrir experiência ↗</span>
+              </span>
+              <span class="proj-meta">
+                <span class="proj-meta-top">
+                  <span class="proj-name"><span class="idx" aria-hidden="true">05</span>Boa Vizinhança — Beleza que Empodera</span>
+                  <span class="proj-year">2026</span>
+                </span>
+                <span class="proj-role">Desenvolvimento &amp; Manutenção Web</span>
+                <span class="proj-summary">Página do Beleza que Empodera que desenvolvi e atualizo dentro do site do Boa Vizinhança, com galerias interativas, conteúdos organizados e registros fotográficos das ações — e sigo fazendo a manutenção.</span>
+                <span class="proj-deliv-line">Desenvolvimento e Atualização do Site&nbsp;&nbsp;·&nbsp;&nbsp;Galerias Interativas&nbsp;&nbsp;·&nbsp;&nbsp;Manutenção da Página</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <p class="proj-empty" id="projEmpty" hidden>Nenhum projeto nesta área ainda.</p>
+      </section>
+
+      <!-- ============ DRAWER LATERAL — DETALHES DO PROJETO ============ -->
+      <div class="pdrawer" id="pdrawer" hidden>
+        <button class="pdrawer-backdrop" id="pdrawerBackdrop" type="button" aria-label="Fechar detalhes do projeto"></button>
+        <aside class="pdrawer-panel" role="dialog" aria-modal="true" aria-labelledby="pdrawerTitle">
+          <div class="pdrawer-top">
+            <span class="pdrawer-kicker" id="pdrawerKicker">01 — 2026</span>
+            <button class="pdrawer-close" id="pdrawerClose" type="button" aria-label="Fechar">✕</button>
+          </div>
+          <div class="pdrawer-body">
+            <div class="pdrawer-cover a1610" id="pdrawerCover"></div>
+            <h3 class="pdrawer-title" id="pdrawerTitle" style="margin-top:40px"></h3>
+            <p class="pdrawer-role" id="pdrawerRole"></p>
+            <p class="pdrawer-client" id="pdrawerClient"></p>
+            <div class="pdrawer-sections">
+              <div>
+                <h4>Processo criativo</h4>
+                <p id="pdrawerProcess"></p>
+              </div>
+              <div>
+                <h4>Entregáveis</h4>
+                <ul class="pdrawer-pills" id="pdrawerDeliverables"></ul>
+              </div>
+            </div>
+            <a class="pdrawer-live" id="pdrawerLive" href="#" target="_blank" rel="noreferrer" hidden>Abrir demo do protótipo ↗</a>
+            <div class="pdrawer-gallery" id="pdrawerGalleryWrap">
+              <h4 class="pdrawer-gallery-head">Galeria do projeto</h4>
+              <div class="pdrawer-gallery" id="pdrawerGallery" style="margin-top:24px"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ================= HABILIDADES & EXPERTISE · ETAPA 04 — componente ================= -->
+      <section class="hab" id="skills" aria-label="Habilidades e expertise">
+        <div class="hab-in">
+          <div class="hab-head" data-hab style="--d:0s">
+            <p class="hab-marker">03 — Habilidades &amp; Expertise</p>
+          </div>
+
+          <h2 class="hab-title" data-hab style="--d:0s">Entre a <em>criatividade</em><br />e o <em>código</em></h2>
+          <p class="hab-sub" data-hab style="--d:.12s">Atuação equilibrada entre estratégia visual e engenharia digital — unindo comunicação, design e desenvolvimento de ponta a ponta.</p>
+
+          <div class="hab-grid">
+
+            <!-- COLUNA 01 · COMUNICAÇÃO, SOCIAL MEDIA & DESIGN -->
+            <div class="hab-cell hab-cell-a" data-hab style="--d:.12s">
+              <article class="hab-col">
+                <div class="hab-col-in">
+                  <span class="hab-idx" aria-hidden="true">01</span>
+                  <h3 class="hab-col-title">Comunicação, Social Media &amp; Design</h3>
+                  <p class="hab-col-summary">Criação de presença digital, direção estética e conteúdo estratégico para conectar marcas e pessoas.</p>
+
+                  <div class="hab-groups">
+                    <div class="hab-group" data-hab style="--d:.24s">
+                      <h4>Social Media &amp; Conteúdo</h4>
+                      <p class="hab-items"><span class="it">Planejamento editorial</span><span class="dot" aria-hidden="true">·</span><span class="it">Calendário de postagens</span><span class="dot" aria-hidden="true">·</span><span class="it">Copywriting</span><span class="dot" aria-hidden="true">·</span><span class="it">Roteiros para Reels / vídeos curtos</span><span class="dot" aria-hidden="true">·</span><span class="it">Gestão de comunidade</span><span class="dot" aria-hidden="true">·</span><span class="it">Análise de métricas</span></p>
+                    </div>
+                    <div class="hab-group" data-hab style="--d:.36s">
+                      <h4>Design &amp; Direção Visual</h4>
+                      <p class="hab-items"><span class="it">Identidade visual</span><span class="dot" aria-hidden="true">·</span><span class="it">Carrosséis e peças de campanha</span><span class="dot" aria-hidden="true">·</span><span class="it">Fotografia</span><span class="dot" aria-hidden="true">·</span><span class="it">Tratamento de imagem</span><span class="dot" aria-hidden="true">·</span><span class="it">UI/UX Design</span></p>
+                    </div>
+                    <div class="hab-group" data-hab style="--d:.48s">
+                      <h4>Ferramentas</h4>
+                      <div class="hab-pills"><span class="hab-pill">Figma</span><span class="hab-pill">Adobe Illustrator</span><span class="hab-pill">Canva</span><span class="hab-pill">CapCut</span><span class="hab-pill">Meta Business Suite</span><span class="hab-pill">Meta Ads</span></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- COLUNA 02 · TECNOLOGIA & DESENVOLVIMENTO -->
+            <div class="hab-cell hab-cell-b" data-hab style="--d:.24s">
+              <article class="hab-col">
+                <div class="hab-col-in">
+                  <span class="hab-idx" aria-hidden="true">02</span>
+                  <h3 class="hab-col-title">Tecnologia &amp; Desenvolvimento</h3>
+                  <p class="hab-col-summary">Arquitetura, interfaces interativas e soluções web desenvolvidas com foco em performance e detalhe.</p>
+
+                  <div class="hab-groups">
+                    <div class="hab-group" data-hab style="--d:.6s">
+                      <h4>Front-End &amp; Interfaces</h4>
+                      <p class="hab-items"><span class="it">Desenvolvimento de sites institucionais</span><span class="dot" aria-hidden="true">·</span><span class="it">Landing pages</span><span class="dot" aria-hidden="true">·</span><span class="it">Aplicações responsivas</span><span class="dot" aria-hidden="true">·</span><span class="it">Animações e micro-interações</span></p>
+                    </div>
+                    <div class="hab-group" data-hab style="--d:.72s">
+                      <h4>Back-End &amp; Fundamentos</h4>
+                      <p class="hab-items"><span class="it">Construção de APIs</span><span class="dot" aria-hidden="true">·</span><span class="it">Integração com bancos de dados</span><span class="dot" aria-hidden="true">·</span><span class="it">Testes automatizados</span><span class="dot" aria-hidden="true">·</span><span class="it">Versionamento de código</span></p>
+                    </div>
+                    <div class="hab-group" data-hab style="--d:.84s">
+                      <h4>Stack &amp; Ferramentas</h4>
+                      <div class="hab-pills"><span class="hab-pill">React</span><span class="hab-pill">TypeScript</span><span class="hab-pill">Tailwind CSS</span><span class="hab-pill">Framer Motion</span><span class="hab-pill">Java</span><span class="hab-pill">Node.js</span><span class="hab-pill">MongoDB</span><span class="hab-pill">MySQL</span><span class="hab-pill">Git</span></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXPERIÊNCIA PROFISSIONAL · ETAPA 05 — componente ================= -->
+      <section class="exp" id="experiencia" aria-label="Experiência Profissional">
+        <div class="exp-in">
+          <header data-exp style="--d:0s">
+            <div class="exp-head-line">
+              <p class="exp-marker">04 — Trajetória</p>
+            </div>
+            <h2 class="exp-title">Experiência <em>Profissional.</em></h2>
+          </header>
+
+          <ul class="exp-list">
+            <!-- 01 · PGR — DESENVOLVIMENTO DE SISTEMAS -->
+            <li class="exp-item" data-exp style="--d:.05s">
+              <article class="exp-row">
+                <div class="exp-num-wrap">
+                  <span class="exp-num" aria-hidden="true">01</span>
+                </div>
+                <div class="exp-main">
+                  <p class="exp-org">Procuradoria-Geral da República (PGR)</p>
+                  <h3 class="exp-area">Desenvolvimento de Sistemas</h3>
+                </div>
+                <div class="exp-detail">
+                  <p class="exp-role">Estagiária de Desenvolvimento de Sistemas</p>
+                  <p class="exp-desc">Atuação no desenvolvimento e manutenção de soluções digitais, trabalhando com bancos de dados, SQL, Oracle APEX e tecnologias voltadas ao desenvolvimento de sistemas. Experiência com análise de demandas, identificação de problemas e apoio à evolução de aplicações.</p>
+                </div>
+              </article>
+            </li>
+
+            <!-- 02 · COMUNICAÇÃO, SOCIAL MEDIA E FOTOGRAFIA — título + contexto, sem duplicação -->
+            <li class="exp-item" data-exp style="--d:.19s">
+              <article class="exp-row">
+                <div class="exp-num-wrap">
+                  <span class="exp-num" aria-hidden="true">02</span>
+                </div>
+                <div class="exp-main exp-main-wide">
+                  <h3 class="exp-area">Comunicação, Social Media e Fotografia</h3>
+                  <p class="exp-context">Atuação em projetos de comunicação e impacto social</p>
+                </div>
+              </article>
+            </li>
+
+            <!-- 03 · DESENVOLVIMENTO WEB E PROJETOS INDEPENDENTES — título + contexto, sem duplicação -->
+            <li class="exp-item" data-exp style="--d:.33s">
+              <article class="exp-row">
+                <div class="exp-num-wrap">
+                  <span class="exp-num" aria-hidden="true">03</span>
+                </div>
+                <div class="exp-main exp-main-wide">
+                  <h3 class="exp-area">Desenvolvimento Web e Projetos Independentes</h3>
+                  <p class="exp-context">Atuação independente</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= FORMAÇÃO & APRENDIZADO · ETAPA 06 — componente ================= -->
+      <section class="form" id="formacao" aria-label="Formação e aprendizado">
+        <div class="form-in">
+          <div class="form-head" data-form style="--d:0s">
+            <p class="form-marker">05 — Aprendizado Contínuo</p>
+          </div>
+
+          <div class="form-title-row">
+            <h2 class="form-title" data-form style="--d:.12s">Formação &amp; <em>Aprendizado.</em></h2>
+            <p class="form-lede" data-form style="--d:.24s">Uma trajetória em construção — formação superior em andamento e estudo contínuo entre tecnologia, comunicação e criação.</p>
+          </div>
+
+          <!-- BLOCO 01 · FORMAÇÃO ACADÊMICA -->
+          <div class="form-block form-block-1">
+            <div class="form-block-grid">
+              <div class="form-side" data-form style="--d:0s">
+                <span class="form-num" aria-hidden="true">01</span>
+                <h3 class="form-side-title">Formação acadêmica</h3>
+                <p class="form-side-tag">Trajetória em andamento</p>
+              </div>
+              <div class="form-content">
+                <h4 class="form-course" data-form style="--d:.12s">Análise e Desenvolvimento de Sistemas</h4>
+                <p class="form-inst" data-form style="--d:.24s">Universidade Católica de Brasília (UCB)</p>
+                <p class="form-desc" data-form style="--d:.36s">Formação superior em andamento na Universidade Católica de Brasília (UCB). É a base acadêmica de uma trajetória que se constrói em diálogo com a prática — desenvolvimento de sistemas, bancos de dados e tecnologias web — e com a curiosidade por novas formas de criar e comunicar no digital.</p>
+                <dl class="form-meta" data-form style="--d:.48s">
+                  <div>
+                    <dt>Instituição</dt>
+                    <dd>Universidade Católica de Brasília (UCB)</dd>
+                  </div>
+                  <div>
+                    <dt>Curso</dt>
+                    <dd>Análise e Desenvolvimento de Sistemas</dd>
+                  </div>
+                  <div>
+                    <dt>Situação</dt>
+                    <dd>Em andamento</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCO 02 · CERTIFICAÇÕES E APRENDIZADO -->
+          <div class="form-block">
+            <div class="form-block-grid">
+              <div class="form-side" data-form style="--d:0s">
+                <span class="form-num" aria-hidden="true">02</span>
+                <h3 class="form-side-title">Certificações e aprendizado</h3>
+                <p class="form-side-tag">Estudo contínuo</p>
+              </div>
+              <div class="form-content">
+                <div class="form-fronts">
+                  <article class="form-front" data-form style="--d:0s">
+                    <p class="form-front-tag">Aprendizado contínuo</p>
+                    <h4>Desenvolvimento de sistemas &amp; tecnologias web</h4>
+                    <p class="form-front-status">Estudos complementares — em andamento</p>
+                  </article>
+                  <article class="form-front" data-form style="--d:.12s">
+                    <p class="form-front-tag">Aprendizado contínuo</p>
+                    <h4>Bancos de dados, SQL &amp; Oracle APEX</h4>
+                    <p class="form-front-status">Estudos complementares — em andamento</p>
+                  </article>
+                  <article class="form-front" data-form style="--d:.24s">
+                    <p class="form-front-tag">Aprendizado aplicado</p>
+                    <h4>Comunicação, design &amp; conteúdo</h4>
+                    <p class="form-front-status">Aprendizado em projetos — em evolução</p>
+                  </article>
+                </div>
+
+                <aside class="form-next" data-form style="--d:.36s">
+                  <h4>Próximas formações — espaço reservado</h4>
+                  <p>Novos cursos e certificações serão adicionados a esta seção conforme forem concluídos, mantendo o registro fiel à trajetória.</p>
+                </aside>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCO 03 · IDIOMAS -->
+          <div class="form-block">
+            <div class="form-block-grid">
+              <div class="form-side" data-form style="--d:0s">
+                <span class="form-num" aria-hidden="true">03</span>
+                <h3 class="form-side-title">Idiomas</h3>
+                <p class="form-side-tag">Comunicação em três línguas</p>
+              </div>
+              <div class="form-content">
+                <p class="form-desc" data-form style="--d:.12s;margin-top:0">Além do português, comunico-me em espanhol em nível avançado — foram seis anos de curso de espanhol — e em inglês em nível intermediário, com três anos e meio de curso.</p>
+                <dl class="form-meta" data-form style="--d:.24s">
+                  <div>
+                    <dt>Português</dt>
+                    <dd>Nativo</dd>
+                  </div>
+                  <div>
+                    <dt>Espanhol</dt>
+                    <dd>Avançado — 6 anos de curso</dd>
+                  </div>
+                  <div>
+                    <dt>Inglês</dt>
+                    <dd>Intermediário — 3 anos e meio de curso</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONTATO & RODAPÉ · ETAPA 07 — componente (Seção 06) =================
+           CONFIG DO COMPONENTE (props — edite aqui):
+             email:       nathalyalbudf@gmail.com
+             linkedinUrl: (vazio) → linha exibe o estado discreto "Em breve"
+             githubUrl:   (vazio) → linha exibe o estado discreto "Em breve"
+           Os mesmos valores vivem no objeto CONTACT, no topo do script
+           da seção (fim da página), que sincroniza href e handle das
+           linhas de canal. Para ocultar um canal, esvazie a URL dele:
+           a linha volta ao estado discreto "Em breve", sem seta. -->
+      <section class="ctt" id="contato" aria-label="Contato">
+        <div class="ctt-in">
+          <div class="ctt-head" data-ctt style="--d:0s">
+            <p class="ctt-marker">06 — Vamos Conversar</p>
+          </div>
+
+          <div class="ctt-grid">
+            <!-- Colunas 1–7 · convite, ação principal e cópia de e-mail -->
+            <div class="ctt-left">
+              <h2 class="ctt-title" data-ctt style="--d:0s">Vamos criar <em>algo interessante?</em></h2>
+              <p class="ctt-lede" data-ctt style="--d:.1s">Estou aberta a novas oportunidades, projetos criativos e conexões profissionais. Vamos conversar?</p>
+              <div class="ctt-actions" data-ctt style="--d:.2s">
+                <div class="ctt-cta-row">
+                  <a class="ctt-cta" href="mailto:nathalyalbudf@gmail.com">Entrar em contato <span class="arr" aria-hidden="true">→</span></a>
+                  <a class="ctt-cta ctt-cv" href="assets/curriculo-nathaly-albuquerque.pdf" download="curriculo-nathaly-albuquerque.pdf">Baixar currículo <span class="arr" aria-hidden="true">↓</span></a>
+                </div>
+                <div class="ctt-copy-wrap">
+                  <button class="ctt-copy" id="cttCopy" type="button" aria-live="polite"><span class="idle">ou escreva para <span class="u">nathalyalbudf@gmail.com</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Colunas 8–12 · lista editorial de canais -->
+            <div class="ctt-right" data-ctt style="--d:.2s">
+              <div>
+                <a class="ctt-row" href="mailto:nathalyalbudf@gmail.com">
+                  <span class="ctt-ch-label">
+                    <span class="ctt-ch-name">E-mail</span>
+                    <span class="ctt-ch-value">nathalyalbudf@gmail.com</span>
+                  </span>
+                  <span class="ctt-ch-arr" aria-hidden="true">↗</span>
+                </a>
+                <a class="ctt-row" id="cttLinkedin">
+                  <span class="ctt-ch-label">
+                    <span class="ctt-ch-name">LinkedIn</span>
+                    <span class="ctt-ch-soon" data-handle>Em breve</span>
+                  </span>
+                  <span class="ctt-ch-arr" aria-hidden="true" style="display:none">↗</span>
+                </a>
+                <a class="ctt-row" id="cttGithub">
+                  <span class="ctt-ch-label">
+                    <span class="ctt-ch-name">GitHub</span>
+                    <span class="ctt-ch-soon" data-handle>Em breve</span>
+                  </span>
+                  <span class="ctt-ch-arr" aria-hidden="true" style="display:none">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rodapé inferior -->
+          <footer class="ctt-foot" data-ctt style="--d:0s">
+            <p class="ctt-sign">Nathaly Albuquerque — Design, Comunicação &amp; Tecnologia.</p>
+            <p>© 2026 Nathaly Albuquerque • Brasília, DF — Brasil</p>
+            <button class="ctt-top" id="cttTop" type="button">Voltar ao início <span class="arr" aria-hidden="true">↑</span></button>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ CINEMA — PROJECTCINEMAVIEW (Scroll-Driven Cinema reutilizável) ============
+         Motor cinematográfico único em tela cheia: TODOS os 5 projetos
+         da Seção 02 abrem nesta mesma experiência de 4 atos (trilho de
+         650vh com palco sticky de 100vh). O que muda de um projeto
+         para outro é só o objeto da história, resolvido no dicionário
+         PROJECTS_STORIES do script do cinema, no fim da página
+         (títulos, accentColor, categoryTag, ano, liveUrl, mídia de
+         abertura, conceito, galeria Z-space e showcase). Para trocar
+         as mídias reais, preencha o `src` de cada item no dicionário:
+         vazio = quadro editorial rotulado, nunca mídia quebrada. -->
+    <div class="cinema" id="cinemaView" hidden role="dialog" aria-modal="true" aria-label="Cinema — Beleza que Empodera">
+      <div class="cx-scroll" id="cinemaScroll">
+        <div class="cx-track">
+          <div class="cx-stage">
+            <div class="cx-grain" aria-hidden="true"></div>
+
+            <!-- ATO 00 — ABERTURA / TRAILER -->
+            <section class="cx-act" id="cxAct0" aria-label="Ato 00 — Abertura">
+              <div class="cx-hero-bg" id="cxHeroBg">
+                <div class="cx-hero-media" id="cxHeroMedia" role="img" aria-label="Mídia de abertura do projeto">
+                  <span class="cx-hero-cap" id="cxHeroCap">BRANDING • SOCIAL MEDIA • FOTOGRAFIA</span>
+                </div>
+                <div class="cx-hero-shade" aria-hidden="true"></div>
+                <div class="cx-hero-grad" aria-hidden="true"></div>
+              </div>
+              <!-- ATO 00 do Beleza: primeira camada é a colagem-mosaico em
+                   tela cheia com as 40 fotografias do ensaio (variante por
+                   proporção da tela) sob um véu claro em faixa horizontal
+                   suave, com a logo oficial por cima, nítida e centralizada
+                   desde o primeiro instante, em suas cores originais e sem
+                   mancha, sombra ou brilho atrás dela; no scroll
+                   (0.00–0.18) a camada se abre por clip-path e revela a
+                   fotografia real do ensaio que está por baixo
+                   (.cx-hero-bg), nunca o cartaz -->
+              <div class="cx-bz-logo-wrap" id="cxBzLogoWrap">
+                <picture class="cx-bz-collage" aria-hidden="true">
+                  <source media="(max-aspect-ratio: 31/50)" srcset="assets/imagens/beleza-que-empodera/colagem-entrada-mobile.jpg" />
+                  <source media="(max-aspect-ratio: 1/1)" srcset="assets/imagens/beleza-que-empodera/colagem-capa.jpg" />
+                  <source media="(max-aspect-ratio: 7/5)" srcset="assets/imagens/beleza-que-empodera/colagem-entrada-quadrada.jpg" />
+                  <source media="(max-aspect-ratio: 17/10)" srcset="assets/imagens/beleza-que-empodera/colagem-entrada-1610.jpg" />
+                  <img src="assets/imagens/beleza-que-empodera/colagem-entrada.jpg" alt="" loading="eager" />
+                </picture>
+                <span class="cx-bz-collage-veil" aria-hidden="true"></span>
+                <img class="cx-bz-logo-hero" id="cxBzLogoHero" src="assets/imagens/beleza-que-empodera/logo-beleza-que-empodera.png" alt="Logo oficial do projeto Beleza que Empodera" />
+              </div>
+              <div class="cx-act0-titles">
+                <h2 class="cx-act0-title" id="cxTitleLeft">BELEZA QUE</h2>
+                <p class="cx-act0-title" id="cxTitleRight">EMPODERA</p>
+              </div>
+              <p class="cx-act0-tag" id="cxAct0Tag">Ato 00 — Abertura ↓ Role</p>
+              <!-- modo Beleza: clicar no Ato 00 abre a Foto #01 (o cartaz) no lightbox -->
+              <button class="cx-bz-hero-hit" id="cxBzHeroHit" type="button" data-bz-photo="0" aria-label="Inspecionar fotografia 1 de 40 do ensaio Beleza que Empodera"></button>
+            </section>
+
+            <!-- ATO 01 — CONCEITO / IDENTIDADE -->
+            <section class="cx-act cx-act1" id="cxAct1" aria-label="Ato 01 — Conceito">
+              <p class="cx-watermark" id="cxWatermark" aria-hidden="true">01 // ESSÊNCIA</p>
+              <div class="cx-act1-grid">
+                <div class="cx-act1-text" id="cxAct1Text">
+                  <p class="cx-kicker">Ato 01 — Conceito</p>
+                  <h2 class="cx-act-title" id="cxAct1Heading">Capacitação profissional e autonomia feminina</h2>
+                  <p class="cx-act1-body" id="cxAct1Body"></p>
+                  <p class="cx-act1-cap" id="cxAct1Cap"></p>
+                </div>
+                <div class="cx-bz1-visual">
+                  <div class="cx-portrait" id="cxPortrait">
+                    <div class="cx-frame on-light" id="cxAct1Media" role="img" aria-label="Mídia do conceito do projeto">
+                      <span class="ph-mono" aria-hidden="true">Fotografia</span>
+                      <span class="ph-cap" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                  <!-- modo Beleza: quadros complementares #03 e #04, montados pelo script -->
+                  <div class="cx-bz1-minis" id="cxBz1Minis"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ATO 02 — GALERIA EM PROFUNDIDADE / Z-SPACE -->
+            <section class="cx-act cx-act2" id="cxAct2" aria-label="Ato 02 — Galeria em profundidade">
+              <p class="cx-kicker cx-act2-kicker">Ato 02 — Galeria em Profundidade</p>
+              <div class="cx-act2-stage">
+                <div class="cx-gal-side left" id="cxGalLeft">
+                  <div class="cx-frame" id="cxGalLeftMedia" role="img" aria-label="Mídia da galeria — plano lateral esquerdo">
+                    <span class="ph-mono" aria-hidden="true">Fotografia</span>
+                    <span class="ph-cap" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="cx-gal-center" id="cxGalCenter">
+                  <div class="cx-frame" id="cxGalCenterMedia" role="img" aria-label="Mídia da galeria — plano central">
+                    <span class="ph-mono" aria-hidden="true">Fotografia</span>
+                    <span class="ph-cap" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="cx-gal-side right" id="cxGalRight">
+                  <div class="cx-frame" id="cxGalRightMedia" role="img" aria-label="Mídia da galeria — plano lateral direito">
+                    <span class="ph-mono" aria-hidden="true">Fotografia</span>
+                    <span class="ph-cap" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <blockquote class="cx-quote" id="cxQuote"></blockquote>
+              </div>
+              <!-- modo Beleza: parede fotográfica de 3 colunas (#05–#16), montada pelo script -->
+              <div class="cx-bz2" id="cxBz2">
+                <div class="cx-bz2-col" id="cxBz2Col1"></div>
+                <div class="cx-bz2-col" id="cxBz2Col2"></div>
+                <div class="cx-bz2-col" id="cxBz2Col3"></div>
+                <div class="cx-bz2-quote" id="cxBz2Quote">
+                  <p>“Cada retrato carrega uma história, uma luz e uma presença.”</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ATO 03 — SHOWCASE / ENTREGAS -->
+            <section class="cx-act cx-act3" id="cxAct3" aria-label="Ato 03 — Showcase">
+              <div class="cx-act3-grid">
+                <div>
+                  <p class="cx-kicker">Ato 03 — Showcase</p>
+                  <h2 class="cx-act-title" id="cxAct3Heading"></h2>
+                  <p class="cx-act3-body" id="cxAct3Body"></p>
+                  <ul class="cx-deliv" id="cxDeliverables"></ul>
+                </div>
+                <div class="cx-social-clip">
+                  <div class="cx-social-track" id="cxSocialTrack"></div>
+                </div>
+              </div>
+              <!-- modo Beleza: folha de contato com as 24 fotos restantes (#17–#40)
+                   em duas faixas horizontais contrárias, montadas pelo script -->
+              <div class="cx-bz3" id="cxBz3">
+                <p class="cx-kicker cx-bz3-kicker">Ato 03 — Folha de Contato &amp; Arquivo Completo</p>
+                <div class="cx-bz3-strip" id="cxBz3Top"></div>
+                <div class="cx-bz3-strip" id="cxBz3Bottom"></div>
+                <p class="cx-bz3-hint">Arquivo completo do ensaio — clique em qualquer fotografia para inspecionar</p>
+              </div>
+            </section>
+
+            <!-- ENCERRAMENTO — CRÉDITOS & FICHA TÉCNICA -->
+            <section class="cx-credits" id="cxCredits" aria-label="Créditos e ficha técnica">
+              <div class="cx-credits-in">
+                <p class="cx-credits-kicker">Fim — 03 / 03</p>
+                <h2 class="cx-credits-title">Créditos &amp; Ficha Técnica</h2>
+                <!-- assinatura do projeto (só no modo Beleza): logo oficial -->
+                <img class="cx-bz-logo-credits" src="assets/imagens/beleza-que-empodera/logo-beleza-que-empodera.png" alt="Logo oficial do projeto Beleza que Empodera" loading="lazy" />
+                <dl class="cx-credits-dl">
+                  <div>
+                    <dt>Categoria</dt>
+                    <dd class="plain" id="cxCreditsCategory"></dd>
+                  </div>
+                  <div>
+                    <dt>Ano</dt>
+                    <dd id="cxCreditsYear">2026</dd>
+                  </div>
+                  <div>
+                    <dt>Créditos</dt>
+                    <dd class="plain">Nathaly Albuquerque</dd>
+                  </div>
+                </dl>
+                <p class="cx-credits-context" id="cxCreditsDeliverables"></p>
+                <!-- contribuições e áreas de atuação do projeto (preenchido pelo script quando a história traz creditsDetail) -->
+                <div class="cx-credits-detail" id="cxCreditsDetail" hidden>
+                  <h3>Minhas contribuições</h3>
+                  <ul id="cxCreditsContributions"></ul>
+                  <p class="cx-credits-areas" id="cxCreditsAreas"></p>
+                </div>
+                <div class="cx-credits-actions">
+                  <button class="cx-btn" id="cinemaBackEnd" type="button">← Voltar ao portfólio</button>
+                  <a class="cx-btn cx-btn-live" id="cinemaLive" href="#" target="_blank" rel="noreferrer" hidden>Abrir demo do protótipo ↗</a>
+                  <button class="cx-btn cx-btn-solid" id="cinemaNext" type="button">Próximo projeto →</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- HUD DE TELEMETRIA -->
+            <header class="cx-hud-top">
+              <button class="cx-back" id="cinemaBack" type="button">← Voltar ao portfólio</button>
+              <div class="cx-telemetry" aria-hidden="true">
+                <div class="cx-telemetry-track">
+                  <div class="cx-telemetry-fill" id="cxTelemetryFill"></div>
+                </div>
+              </div>
+            </header>
+            <nav class="cx-acts-nav" aria-label="Atos da experiência">
+              <button class="cx-act-btn is-active" type="button" data-cinema-goto="0" aria-label="Ir para o ato 00 — Abertura"><span class="num">00</span><span class="line" aria-hidden="true"></span></button>
+              <button class="cx-act-btn" type="button" data-cinema-goto="0.22" aria-label="Ir para o ato 01 — Conceito"><span class="num">01</span><span class="line" aria-hidden="true"></span></button>
+              <button class="cx-act-btn" type="button" data-cinema-goto="0.48" aria-label="Ir para o ato 02 — Galeria"><span class="num">02</span><span class="line" aria-hidden="true"></span></button>
+              <button class="cx-act-btn" type="button" data-cinema-goto="0.76" aria-label="Ir para o ato 03 — Showcase"><span class="num">03</span><span class="line" aria-hidden="true"></span></button>
+            </nav>
+            <p class="cx-tag" id="cxHudTag">BELEZA QUE EMPODERA — BRANDING • SOCIAL MEDIA • FOTOGRAFIA</p>
+            <p class="cx-act-indicator" id="cxActIndicator">Ato 00 / 03</p>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- LIGHTBOX — inspeção em alta resolução das 40 fotografias -->
+      <div class="cx-lightbox" id="cxLightbox" hidden role="dialog" aria-modal="true" aria-label="Inspeção da fotografia em alta resolução">
+        <img id="cxLbImg" alt="" />
+        <p class="cx-lb-count" id="cxLbCount">FOTO 01 / 40</p>
+        <button class="cx-lb-btn cx-lb-close" id="cxLbClose" type="button" aria-label="Fechar inspeção">✕</button>
+        <button class="cx-lb-btn cx-lb-prev" id="cxLbPrev" type="button" aria-label="Fotografia anterior">←</button>
+        <button class="cx-lb-btn cx-lb-next" id="cxLbNext" type="button" aria-label="Próxima fotografia">→</button>
+      </div>
+    </div>
+
+    <script src="js/01-hero-e-sobre.js"></script>
+
+    <script src="js/02-projetos.js"></script>
+      <script src="js/03-habilidades.js"></script>
+    <script src="js/04-experiencia.js"></script>
+    <script src="js/05-formacao.js"></script>
+    <script src="js/06-contato.js"></script>
+
+    <script src="js/07-progresso-leitura.js"></script>
+
+        <script src="js/08-cinema-projetos.js"></script>
+
+</body>
+</html>

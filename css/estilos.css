@@ -1,0 +1,2268 @@
+/* ============================================================
+   PORTFÓLIO — NATHALY DE ALBUQUERQUE SILVA
+   Folha de estilos única do site (extraída do index.html,
+   sem nenhuma alteração visual). As seções estão separadas
+   pelos comentários "ETAPA" ao longo do arquivo.
+   ============================================================ */
+
+      /* ============================================================
+         ETAPA 01 — HERO
+         Direção de arte: editorial / suíço contemporâneo
+         Paleta: preto profundo · off-white · grafite · cinza claro
+         Estrutura preparada para as próximas seções (Sobre,
+         Projetos, Contato) serem acrescentadas ao <main>.
+         ============================================================ */
+      :root{
+        --bg:#f2f0ea;
+        --bg-raise:#eae7de;
+        --ink:#111110;
+        --ink-deep:#0a0a09;
+        --graphite:#3c3c3a;
+        --muted:#6f6e68;
+        --gray:#d8d5cc;
+        --line:#c9c6bb;
+        --stage:#141413;
+        --stage-ink:#f2f0ea;
+        --stage-muted:#a9a79e;
+        --stage-line:#333331;
+        --bottom-padding:0px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0e0e0d;
+          --bg-raise:#161615;
+          --ink:#f2f0ea;
+          --ink-deep:#f2f0ea;
+          --graphite:#c9c7bf;
+          --muted:#9b9a92;
+          --gray:#2a2a28;
+          --line:#2e2e2c;
+          --stage:#1a1a19;
+          --stage-line:#3a3a38;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Archivo",Helvetica,Arial,sans-serif;
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        overflow-x:hidden;
+      }
+      ::selection{background:var(--ink);color:var(--bg)}
+      a{color:inherit}
+      img{display:block;max-width:100%}
+      :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+      .mono{font-family:"IBM Plex Mono",monospace}
+
+      /* ============================================================
+         HERO — editorial v2, tipografia pura
+         Fundo #09090B monocromático, tipografia #F2F2EE, secundário
+         #71717A e filetes de 1px em rgba(255,255,255,.08). Header
+         minimalista com links de text roll; headline monumental —
+         NATHALY em Anton pesada e Albuquerque em Instrument Serif
+         itálica, deslocada à direita, com entrada por máscara e
+         parallax horizontal sutil no scroll (±48px); entre as duas
+         palavras, uma linha divisória fina que se expande no hover
+         da headline. A personagem 3D aprovada aparece acenando
+         (vídeo próprio, com sorriso simples fechado, diferente do
+         Sobre, onde ela digita no notebook) maior, logo acima do
+         link "Explorar portfólio", sem moldura, com o preto
+         fundindo no fundo via mix-blend, por cima das linhas
+         divisórias (elas passam por trás dela). O vídeo roda
+         sozinho em loop (autoplay) e, conforme o scroll, ela
+         ainda se mexe junto no mesmo parallax dos nomes.
+         Base da dobra com a
+         frase de posicionamento sobre comunicação, design e
+         experiências digitais e o link "Explorar portfólio".
+         ============================================================ */
+      .he{
+        position:relative;
+        min-height:100vh;min-height:100svh;
+        display:flex;flex-direction:column;
+        overflow:hidden;isolation:isolate;
+        background:#09090B;color:#F2F2EE;
+        font-family:"Inter","Archivo",Helvetica,Arial,sans-serif;
+      }
+      .he :focus-visible{outline:2px solid #F2F2EE;outline-offset:3px}
+      .he ::selection{background:#F2F2EE;color:#09090B}
+      .he-name{margin:0}
+
+      /* ---------- header minimalista ---------- */
+      .he-head{
+        position:relative;z-index:30;
+        display:flex;align-items:center;justify-content:space-between;gap:20px;
+        padding:24px clamp(20px,4vw,48px) 0;
+        animation:heHeadIn .9s cubic-bezier(.16,1,.3,1) .15s both;
+      }
+      @keyframes heHeadIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+      .he-brand{
+        font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+        color:#F2F2EE;text-decoration:none;white-space:nowrap;
+      }
+      @media (min-width:640px){.he-brand{font-size:.8rem}}
+      .he-nav{display:flex;align-items:center;gap:clamp(22px,4vw,40px)}
+      /* link com troca vertical de texto no hover (text roll) */
+      .he-roll{
+        position:relative;display:block;overflow:hidden;
+        height:1.2em;line-height:1.2;
+        font-size:.82rem;font-weight:500;letter-spacing:.02em;
+        color:#F2F2EE;text-decoration:none;
+      }
+      .he-roll .rl{display:block;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+      .he-roll .rl.dup{position:absolute;left:0;top:100%;color:#C4A6E8}
+      .he-roll:hover .rl,.he-roll:focus-visible .rl{transform:translateY(-100%)}
+
+      /* ---------- headline monumental ---------- */
+      /* sem z-index aqui nem na base: a personagem vem depois
+         no DOM e pinta por cima das linhas divisórias (a linha
+         passa por trás dela, sem riscar o rosto) sem precisar
+         de z-index nela, que isolaria o mix-blend do vídeo */
+      .he-main{
+        position:relative;flex:1;
+        display:flex;flex-direction:column;justify-content:flex-end;
+        padding:0 clamp(20px,4vw,48px) clamp(36px,6vh,48px);
+      }
+      .he-headline{will-change:opacity}
+      .he-line{display:block;will-change:transform}
+      .he-line-2{padding-left:clamp(.75rem,9vw,8.5rem)}
+      /* linha divisória fina entre as palavras: repousa em 18% da
+         largura e se expande por inteiro no hover da headline */
+      .he-divider{
+        position:relative;display:block;height:1px;width:100%;
+        margin:clamp(.9rem,2.2vh,1.6rem) 0;
+        background:rgba(255,255,255,.08);
+      }
+      .he-divider-in{
+        position:absolute;inset:0;display:block;
+        background:rgba(242,242,238,.4);
+        transform:scaleX(.18);transform-origin:left;
+        transition:transform .7s cubic-bezier(.16,1,.3,1),background-color .7s cubic-bezier(.16,1,.3,1);
+      }
+      .he-main:hover .he-divider-in{transform:scaleX(1);background:rgba(242,242,238,.85)}
+      .he-mask{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+      .he-mask>span{display:block;animation:heRise 1.1s cubic-bezier(.16,1,.3,1) both;will-change:transform}
+      .he-mask.d1>span{animation-delay:.25s}
+      .he-mask.d2>span{animation-delay:.38s}
+      @keyframes heRise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+      .he-name-sans{
+        display:block;
+        font-family:"Anton",Impact,sans-serif;font-weight:400;
+        text-transform:uppercase;white-space:nowrap;
+        font-size:clamp(3.4rem,12.5vw,11.5rem);
+        line-height:.88;letter-spacing:-.02em;color:#F2F2EE;
+      }
+      .he-name-serif{
+        display:block;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        white-space:nowrap;
+        font-size:clamp(2.9rem,10.2vw,9.75rem);
+        line-height:1;letter-spacing:-.01em;color:#C4A6E8;
+      }
+
+      /* ---------- base da dobra ---------- */
+      .he-foot{
+        position:relative;
+        margin:0 clamp(20px,4vw,48px);
+        border-top:1px solid rgba(255,255,255,.08);
+        animation:heFadeIn 1s cubic-bezier(.16,1,.3,1) .7s both;
+      }
+      @keyframes heFadeIn{from{opacity:0}to{opacity:1}}
+      /* a personagem acenando flutua acima do link "Explorar
+         portfólio", que fica encostado na margem direita da base
+         (no celular, o link também vai para a direita, embaixo
+         dela, e a frase estreita para não passar por trás dela) */
+      .he-foot-in{
+        display:flex;flex-direction:column;gap:24px;
+        padding:24px 0 max(24px, env(safe-area-inset-bottom, 0px)) 0;
+      }
+      @media (min-width:640px){
+        .he-foot-in{flex-direction:row;align-items:flex-end;justify-content:space-between;padding-top:32px;padding-bottom:32px}
+      }
+      @media (max-width:639px){
+        .he-foot-in .d4{align-self:flex-end}
+      }
+      .he-mask-sm{display:block;overflow:hidden}
+      .he-mask-sm>div{display:block;animation:heRise 1.1s cubic-bezier(.16,1,.3,1) both;will-change:transform}
+      .he-mask-sm.d3>div{animation-delay:.8s}
+      .he-mask-sm.d4>div{animation-delay:.9s}
+      .he-lede{
+        margin:0;max-width:420px;
+        font-size:.95rem;line-height:1.55;color:#F2F2EE;
+      }
+      @media (min-width:640px){.he-lede{font-size:1rem}}
+      /* no celular a frase para antes da personagem, que ocupa
+         a direita acima do link */
+      @media (max-width:639px){.he-lede{max-width:calc(100% - 132px)}}
+      .he-lede .mut{color:#71717A}
+      /* link editorial com filete animado */
+      .he-cta{
+        position:relative;display:inline-flex;align-items:baseline;gap:8px;
+        padding-bottom:4px;
+        font-size:.95rem;font-weight:500;color:#F2F2EE;text-decoration:none;white-space:nowrap;
+      }
+      @media (min-width:640px){.he-cta{font-size:1rem}}
+      .he-cta .arr{display:inline-block;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+      .he-cta:hover .arr{transform:translateY(2px)}
+      .he-cta::before,.he-cta::after{
+        content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+      }
+      .he-cta::before{background:#F2F2EE;transform-origin:right;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+      .he-cta::after{background:#C4A6E8;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1) .1s}
+      .he-cta:hover::before{transform:scaleX(0)}
+      .he-cta:hover::after{transform:scaleX(1)}
+
+      /* ---------- personagem 3D acenando na abertura ----------
+         Vídeo próprio dela acenando com sorriso simples fechado
+         (a digitando no notebook fica só na seção Sobre),
+         flutuando maior, logo acima do link "Explorar
+         portfólio", no espaço livre à direita da headline —
+         o bottom reserva a altura do link na base da dobra,
+         então ela nunca cobre o nome, a frase nem o link, que
+         continua clicável (pointer-events:none nela). Sem
+         moldura, sem borda e sem caixa: o fundo preto sólido
+         do vídeo some com mix-blend-mode:screen sobre o
+         #09090B da Hero, restando só um halo lilás difuso atrás
+         dela. Ela vem depois da headline e da base no DOM, sem
+         z-index, então pinta por cima das linhas divisórias.
+         Só isso não basta: no screen, a linha clara continuaria
+         aparecendo através do cabelo e do blazer escuros. Por
+         isso há uma silhueta macia na cor do fundo entre as
+         linhas e o vídeo (.he-char-occlude, cabeça + tronco
+         borrados): a linha branca some atrás dela inteira —
+         cabelo, rosto e corpo — e reaparece do outro lado.
+         Conforme a Hero
+         rola, ela se mexe junto: sobe um pouco, inclina de leve
+         para dentro e encolhe quase nada, no mesmo parallax dos
+         nomes — as variáveis abaixo são atualizadas no scroll.
+         O vídeo roda sozinho em loop (autoplay, muted,
+         playsInline), acenando sem depender do scroll; o
+         parallax acima é só de posição e inclinação.
+         No celular ela fica acima do link alinhado à direita,
+         com a frase estreitada à esquerda dela. */
+      /* sem z-index, transform nem animação de entrada no
+         figure: qualquer contexto de empilhamento nele isolaria
+         o mix-blend do vídeo e o preto voltaria a aparecer como
+         um quadrado — por isso o movimento vai no vídeo e no
+         halo, guiado por variáveis postas no figure */
+      .he-char{
+        position:absolute;pointer-events:none;margin:0;
+        bottom:54px;right:10px;width:min(38vw,156px);
+      }
+      @media (min-width:640px){
+        .he-char{bottom:60px;right:clamp(8px,1.5vw,20px);width:min(22vw,38vh,280px)}
+      }
+      .he-char::before{
+        content:"";position:absolute;inset:6% -6% 0;pointer-events:none;
+        background:radial-gradient(55% 45% at 50% 42%,rgba(196,166,232,.16),rgba(196,166,232,.05) 55%,transparent 75%);
+        transform:translate3d(0,var(--he-char-y,0px),0);
+      }
+      /* silhueta na cor do fundo, entre as linhas divisórias e
+         o vídeo: apaga o trecho da linha que passaria por trás
+         dela (sem ela, o screen deixaria a linha aparecer
+         através do cabelo e do blazer). Invisível sobre o fundo
+         por ser da mesma cor; só morde o halo no centro, o que
+         deixa o brilho lilás como contorno. Mexe junto com ela
+         no scroll, com o mesmo transform do vídeo */
+      .he-char-occlude{
+        position:absolute;inset:0;pointer-events:none;
+        filter:blur(11px);
+        transform:translate3d(0,var(--he-char-y,0px),0) rotate(var(--he-char-rot,0deg)) scale(var(--he-char-scale,1));
+        transform-origin:50% 88%;
+      }
+      .he-char-occlude::before,.he-char-occlude::after{
+        content:"";position:absolute;background:#09090B;
+      }
+      /* cabeça e cabelo */
+      .he-char-occlude::before{
+        left:17%;top:-1%;width:78%;height:42%;border-radius:50%;
+      }
+      /* tronco e blazer */
+      .he-char-occlude::after{
+        left:9%;top:31%;width:88%;height:69%;
+        border-radius:46% 46% 40% 40%/32% 32% 24% 24%;
+      }
+      .he-char video{
+        position:relative;display:block;width:100%;height:auto;
+        aspect-ratio:720/900;object-fit:contain;
+        mix-blend-mode:screen;
+        transform:translate3d(0,var(--he-char-y,0px),0) rotate(var(--he-char-rot,0deg)) scale(var(--he-char-scale,1));
+        transform-origin:50% 88%;
+        filter:contrast(1.07) brightness(1.01) saturate(1.05);
+        /* a cintura, cortada na base do quadro, desvanesce
+           no fundo em vez de terminar numa linha reta */
+        -webkit-mask-image:linear-gradient(to bottom,#000 87%,transparent 99.5%);
+        mask-image:linear-gradient(to bottom,#000 87%,transparent 99.5%);
+      }
+
+      /* moldura partilhada pelas molduras das seções seguintes */
+      .stage-corner{position:absolute;width:18px;height:18px;z-index:3;pointer-events:none}
+      .stage-corner::before,.stage-corner::after{content:"";position:absolute;background:var(--stage-ink)}
+      .stage-corner::before{width:100%;height:1px}
+      .stage-corner::after{width:1px;height:100%}
+      .sc-tl{top:14px;left:14px}
+      .sc-tr{top:14px;right:14px;transform:scaleX(-1)}
+      .sc-bl{bottom:14px;left:14px;transform:scaleY(-1)}
+      .sc-br{bottom:14px;right:14px;transform:scale(-1)}
+
+      .stage-tag{
+        position:absolute;z-index:3;left:16px;bottom:14px;
+        font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+        letter-spacing:.14em;text-transform:uppercase;color:var(--stage-ink);
+        background:var(--stage);padding:5px 8px;
+      }
+      .stage-index{
+        position:absolute;z-index:3;top:12px;right:14px;
+        font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+        letter-spacing:.14em;color:var(--stage-ink);
+        background:var(--stage);padding:5px 8px;
+      }
+      .stage-caption{
+        display:flex;justify-content:space-between;gap:14px;
+        padding-top:12px;
+        font-family:"IBM Plex Mono",monospace;font-size:.7rem;
+        letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+      }
+
+
+      /* ============================================================
+         ETAPA 02 — SOBRE (componente editorial)
+         Continuidade com a Hero: fundo #09090B, texto #F2F2EE,
+         secundário #A1A1AA, mudo #71717A e filetes de 1px em
+         rgba(255,255,255,.08). Personagem 3D estilizada animada
+         em vídeo (blazer preto, notebook no colo) flutuando sem
+         moldura à esquerda: o fundo preto sólido do vídeo some
+         com mix-blend-mode:screen sobre o #09090B da seção,
+         headline com palavras-chave em serifa itálica
+         e áreas de atuação em colunas limpas com divisórias.
+         ============================================================ */
+      .sobre{
+        position:relative;width:100%;overflow:hidden;
+        background:#09090B;color:#F2F2EE;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+        padding:80px 20px;
+      }
+      @media (min-width:640px){.sobre{padding:112px 32px}}
+      @media (min-width:1024px){.sobre{padding:144px 48px}}
+      .sobre ::selection{background:#F2F2EE;color:#09090B}
+      .sobre :focus-visible{outline:2px solid #F2F2EE;outline-offset:3px}
+      .sobre-in{max-width:1440px;margin:0 auto;width:100%}
+      .sobre-head{
+        display:flex;align-items:center;gap:16px;
+        border-top:1px solid rgba(255,255,255,.08);padding-top:20px;
+      }
+      .sobre-marker{
+        font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#71717A;line-height:1.4;
+      }
+      .sobre-main{
+        margin-top:48px;display:grid;grid-template-columns:1fr;gap:48px;
+      }
+      @media (min-width:640px){.sobre-main{margin-top:64px}}
+      @media (min-width:1024px){
+        .sobre-main{margin-top:80px;grid-template-columns:repeat(12,1fr);gap:0;align-items:center}
+        .sobre-portrait-wrap{grid-column:1 / 6}
+        .sobre-copy{grid-column:7 / 13}
+      }
+      /* personagem flutuando direto sobre o fundo da seção:
+         sem moldura, sem borda, sem caixa — só um halo lilás
+         difuso atrás dela, que atravessa o preto do vídeo.
+         O vídeo (v3) tem respiro à direita e embaixo para o
+         notebook aparecer inteiro, sem corte nas laterais nem
+         na base; a largura maior compensa esse respiro para a
+         personagem manter o tamanho de antes. */
+      .sobre-portrait{
+        position:relative;margin:0 auto;left:-12px;
+        width:calc(100% + 24px);max-width:520px;
+      }
+      @media (min-width:1024px){.sobre-portrait{left:0;width:100%;max-width:620px}}
+      .sobre-portrait::before{
+        content:"";position:absolute;inset:4% -4% 0;pointer-events:none;
+        background:radial-gradient(55% 45% at 50% 42%,rgba(196,166,232,.16),rgba(196,166,232,.05) 55%,transparent 75%);
+      }
+      .sobre-portrait video{
+        position:relative;display:block;width:100%;height:auto;
+        aspect-ratio:872/910;object-fit:contain;
+        /* o preto sólido do vídeo funde com o #09090B da página */
+        mix-blend-mode:screen;
+        /* contraste leve esmaga o ruído de compressão perto do
+           preto para não sobrar retângulo nem halo nas bordas */
+        filter:contrast(1.07) brightness(1.01) saturate(1.05);
+        /* só as pernas desvanecem no fundo; o notebook, que
+           termina acima de 92% da altura, fica inteiro */
+        -webkit-mask-image:linear-gradient(to bottom,#000 93%,transparent 99.5%);
+        mask-image:linear-gradient(to bottom,#000 93%,transparent 99.5%);
+        transform:scale(1);
+        transition:transform .7s cubic-bezier(.16,1,.3,1),filter .7s cubic-bezier(.16,1,.3,1),opacity 1.2s cubic-bezier(.16,1,.3,1);
+        will-change:transform;
+      }
+      /* hover: leve aproximação da personagem */
+      .sobre-portrait:hover video{transform:scale(1.02);filter:contrast(1.07) brightness(1.03) saturate(1.12)}
+      html.reveal-on .sobre-portrait video{opacity:0}
+      html.reveal-on .sobre-portrait.in video, html.reveal-on .sobre-portrait video.in{opacity:1}
+      /* fallback when reveal not active, keep visible */
+      .sobre-title{
+        margin:0;max-width:13ch;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:clamp(2rem,4.2vw,3.6rem);font-weight:600;line-height:1.08;letter-spacing:-.02em;color:#F2F2EE;
+      }
+      .sobre-title em{
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;white-space:nowrap;
+      }
+      .sobre-paras{margin-top:40px;display:flex;flex-direction:column;gap:24px}
+      @media (min-width:640px){.sobre-paras{margin-top:48px}}
+      .sobre-paras p{
+        margin:0;max-width:34rem;font-size:15px;line-height:1.75;color:#A1A1AA;
+      }
+      @media (min-width:640px){.sobre-paras p{font-size:16px}}
+      /* ----- áreas de atuação ----- */
+      .sobre-areas{margin-top:80px}
+      @media (min-width:640px){.sobre-areas{margin-top:112px}}
+      @media (min-width:1024px){.sobre-areas{margin-top:128px}}
+      .sobre-areas-head{
+        display:flex;align-items:center;gap:16px;
+        border-top:1px solid rgba(255,255,255,.08);padding-top:20px;
+      }
+      .sobre-areas-label{
+        font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#71717A;
+      }
+      .sobre-areas-grid{
+        margin-top:8px;display:grid;grid-template-columns:1fr;
+      }
+      @media (min-width:1024px){
+        .sobre-areas-grid{grid-template-columns:repeat(3,1fr)}
+        .sobre-area + .sobre-area{border-left:1px solid rgba(255,255,255,.08)}
+      }
+      .sobre-area{
+        position:relative;padding:32px 0;
+      }
+      @media (min-width:640px){.sobre-area{padding:40px 0}}
+      @media (min-width:1024px){.sobre-area{padding:8px 32px 8px}
+        .sobre-area:first-child{padding-left:0}
+        .sobre-area:last-child{padding-right:0}
+      }
+      .sobre-area-line{
+        position:absolute;left:0;top:0;display:block;height:1px;width:100%;background:rgba(255,255,255,.08);overflow:hidden;
+      }
+      .sobre-area-line i{
+        display:block;height:1px;width:100%;background:rgba(242,242,238,.7);
+        transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1);
+      }
+      .sobre-area:hover .sobre-area-line i{transform:scaleX(1)}
+      @media (min-width:1024px){.sobre-area-line{display:none}}
+      .sobre-area-num{
+        display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1;color:#A1A1AA;opacity:.45;transition:opacity .5s ease;
+      }
+      .sobre-area:hover .sobre-area-num{opacity:1}
+      .sobre-area h3{
+        margin:20px 0 0;font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:#F2F2EE;
+      }
+      @media (min-width:640px){.sobre-area h3{font-size:18px}}
+      .sobre-area p{
+        margin:12px 0 0;max-width:19rem;font-size:15px;line-height:1.6;color:#A1A1AA;
+      }
+      /* stagger leve para as áreas quando entram na tela */
+      html.reveal-on .sobre-areas-grid .sobre-area{opacity:0;transform:translateY(24px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+      html.reveal-on .sobre-areas-grid .sobre-area:nth-child(2){transition-delay:.14s}
+      html.reveal-on .sobre-areas-grid .sobre-area:nth-child(3){transition-delay:.28s}
+      html.reveal-on .sobre-areas-grid.in .sobre-area{opacity:1;transform:none}
+      @media (max-width:1023px){
+        .sobre-area{border-top:1px solid rgba(255,255,255,.08)}
+        .sobre-areas-grid .sobre-area:first-child{border-top:0}
+      }
+
+      /* ============================================================
+         ETAPA 03 — PROJETOS SELECIONADOS v2 (mídia rica)
+         Continuidade com a Hero e o Sobre: fundo #09090B, texto
+         #F2F2EE, secundário #A1A1AA, mudo #71717A, acento #C4A6E8
+         e filetes de 1px em rgba(255,255,255,.08). Grid editorial
+         assimétrico de 2 colunas (gap-x-10 gap-y-16) com
+         aspect-[4/5] para projetos visuais/fotografia e
+         aspect-[16/10] para web/vídeo. Suporte a coverType
+         image/video, coverSrc, liveUrl, gallery com legendas e
+         deliverables. Tag de formato em glassmorphism sobre a
+         mídia. Drawer amplo max-w-2xl com galeria vertical
+         completa e botão "Abrir demo do protótipo ↗". Enquanto a
+         mídia final não é ligada (coverSrc vazio), a capa usa
+         composição editorial em grafite (#141417 -> #1C1C21)
+         com número em serifa + papel do projeto — nunca imagem
+         quebrada ou quadro vazio.
+         ============================================================ */
+      .proj{
+        position:relative;width:100%;overflow:hidden;
+        background:#09090B;color:#F2F2EE;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+        padding:80px 20px;
+      }
+      @media (min-width:640px){.proj{padding:112px 32px}}
+      @media (min-width:1024px){.proj{padding:144px 48px}}
+      .proj ::selection{background:#F2F2EE;color:#09090B}
+      .proj :focus-visible{outline:2px solid #F2F2EE;outline-offset:3px}
+      .proj-head{
+        display:flex;align-items:center;gap:16px;
+        border-top:1px solid rgba(255,255,255,.08);padding-top:20px;
+      }
+      .proj-marker{
+        font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#71717A;line-height:1.4;
+      }
+      .proj-title-row{
+        margin-top:40px;display:flex;flex-direction:column;gap:32px;
+      }
+      @media (min-width:640px){.proj-title-row{margin-top:56px}}
+      @media (min-width:1024px){.proj-title-row{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+      .proj-title{
+        margin:0;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:clamp(2.4rem,5.5vw,4.5rem);font-weight:600;line-height:1.02;letter-spacing:-.02em;color:#F2F2EE;
+      }
+      .proj-title em{
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;white-space:nowrap;
+      }
+      /* ----- filtros editoriais com sublinhado animado ----- */
+      .proj-filters{
+        position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;
+      }
+      .proj-filter{
+        position:relative;background:none;border:0;margin:0;cursor:pointer;
+        padding:0 0 8px;font-family:"Inter",Helvetica,Arial,sans-serif;
+        font-size:13px;font-weight:500;letter-spacing:.02em;color:#71717A;
+        transition:color .5s ease;
+      }
+      @media (min-width:640px){.proj-filter{font-size:14px}}
+      .proj-filter.is-active{color:#C4A6E8}
+      .proj-filter-line{
+        position:absolute;top:0;left:0;height:1px;width:0;background:#C4A6E8;
+        transition:left .55s cubic-bezier(.16,1,.3,1),top .55s cubic-bezier(.16,1,.3,1),width .55s cubic-bezier(.16,1,.3,1);
+        pointer-events:none;
+      }
+
+      /* ----- galeria editorial assimétrica (2 colunas) ----- */
+      .proj-grid{
+        margin-top:56px;display:grid;grid-template-columns:1fr;gap:64px 40px;
+      }
+      @media (min-width:640px){.proj-grid{margin-top:80px;gap:80px 40px}}
+      @media (min-width:1024px){
+        .proj-grid{grid-template-columns:repeat(12,1fr)}
+        .proj-item{grid-column:span 6}
+        .proj-item.is-offset{margin-top:96px}
+      }
+      .proj-item{min-width:0}
+      .proj-item[hidden]{display:none}
+      .proj-card{
+        display:block;width:100%;text-align:left;cursor:pointer;
+        background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;
+      }
+      .proj-card:focus-visible{outline:2px solid #F2F2EE;outline-offset:4px}
+      /* capa: gradiente grafite sutil como fallback, sem texto de rascunho */
+      .proj-cover{
+        position:relative;display:block;width:100%;overflow:hidden;
+        border:1px solid rgba(255,255,255,.08);
+        background:linear-gradient(145deg,#141417 0%,#1C1C21 100%);
+      }
+      .proj-cover.a45{aspect-ratio:4/5}
+      .proj-cover.a43{aspect-ratio:4/3}
+      .proj-cover.a1610{aspect-ratio:16/10}
+      /* proporção nativa do vídeo de capa do churros (960×440):
+         horizontal panorâmica, o vídeo inteiro sem corte */
+      .proj-cover.a2411{aspect-ratio:24/11}
+      .proj-cover-in{
+        position:absolute;inset:0;display:block;
+        transition:transform .7s cubic-bezier(.16,1,.3,1);will-change:transform;
+      }
+      .proj-card:hover .proj-cover-in{transform:scale(1.05)}
+      .proj-cover-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      /* tag de formato em glassmorphism — canto superior direito */
+      .proj-tag{
+        position:absolute;right:16px;top:16px;z-index:2;display:block;
+        background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+        border:1px solid rgba(255,255,255,.1);
+        padding:4px 12px;font-size:12px;line-height:1.5;color:#F2F2EE;white-space:nowrap;
+      }
+      /* selo oficial do projeto — logo inteira, sem cortes (Beleza que Empodera) */
+      .proj-logo{
+        position:absolute;left:16px;top:14px;z-index:2;display:block;
+        height:96px;width:auto;object-fit:contain;pointer-events:none;
+      }
+      /* capa do Beleza que Empodera: colagem-mosaico com as 40 fotos do
+         ensaio (folha de contato 5×8, arquivo colagem-capa.jpg gerado a
+         partir das 40 fotografias, retratos ancorados em center 15% para
+         não cortar rostos) com a logo oficial grande por cima, no centro.
+         A legibilidade da logo (preta e magenta) vem de um véu claro em
+         faixa horizontal suave atrás dela — sem mancha, sem círculo
+         esbranquiçado e sem apagar as fotos das bordas. */
+      .proj-cover--beleza{background:#F5F5F7}
+      .proj-collage-veil{
+        position:absolute;inset:0;z-index:1;display:block;pointer-events:none;
+        background:linear-gradient(to bottom,
+          rgba(245,245,247,.16) 0%,rgba(245,245,247,.16) 26%,
+          rgba(245,245,247,.64) 39%,rgba(245,245,247,.64) 61%,
+          rgba(245,245,247,.16) 74%,rgba(245,245,247,.16) 100%);
+      }
+      .proj-cover--beleza .proj-logo{
+        left:50%;top:50%;height:auto;width:70%;
+        transform:translate(-50%,-50%);
+      }
+      /* rótulos sobre a colagem clara: texto escuro em faixa editorial */
+      .proj-cover--beleza .proj-cover-label{
+        z-index:2;color:#26262B;background:rgba(245,245,247,.85);
+        padding:6px 10px;
+      }
+      .proj-cover--beleza .proj-cover-num{color:#111113;opacity:.16}
+      .proj-card:hover .proj-cover--beleza .proj-cover-num{opacity:.28}
+      .proj-cover--beleza .proj-open-hint{
+        color:#26262B;background:rgba(245,245,247,.85);
+        padding:6px 10px;text-shadow:none;
+      }
+      /* capa do protótipo de churros: loop do hero Aureo Churros
+         em card horizontal panorâmico (24/11, proporção nativa
+         do vídeo), mostrando a tela inteira — título à esquerda
+         e churro à direita, sem corte */
+      .proj-cover--churros .proj-cover-media{object-position:center}
+      .proj-cover--churros .proj-cover-label{
+        z-index:2;color:#FFF7EA;background:rgba(43,22,8,.62);
+        padding:6px 10px;max-width:82%;
+      }
+      .proj-cover--churros .proj-open-hint{
+        background:rgba(43,22,8,.62);padding:6px 10px;text-shadow:none;
+      }
+      /* capa da página web do Boa Vizinhança (projeto 05): loop do
+         take de abertura da página (a logo oficial já aparece no
+         próprio vídeo), no padrão HLTI; rótulo em faixa ameixa */
+      .proj-cover--boaviz .proj-cover-label{
+        z-index:2;color:#FFF0F7;background:rgba(24,4,18,.66);
+        padding:6px 10px;max-width:82%;
+      }
+      .proj-cover--boaviz .proj-open-hint{
+        background:rgba(24,4,18,.66);padding:6px 10px;text-shadow:none;
+      }
+      /* rótulo editorial do fallback (papel do projeto) */
+      .proj-cover-label{
+        position:absolute;left:16px;bottom:16px;display:block;max-width:75%;
+        font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1.6;color:#A1A1AA;
+      }
+      /* entregáveis resumidos no card */
+      .proj-deliv-line{
+        display:block;margin-top:12px;font-size:12px;line-height:1.6;color:#71717A;
+      }
+      .proj-cover-grid{
+        position:absolute;inset:0;display:block;opacity:.6;
+        background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+        background-size:25% 25%;
+      }
+      .proj-cover-num{
+        position:absolute;right:16px;bottom:-24px;display:block;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:clamp(6rem,14vw,11rem);line-height:1;color:#F2F2EE;opacity:.13;
+        transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .7s cubic-bezier(.16,1,.3,1);
+        user-select:none;
+      }
+      .proj-card:hover .proj-cover-num{transform:translateY(-4px);opacity:.25}
+      .proj-open-hint{
+        position:absolute;right:16px;bottom:16px;z-index:2;display:block;
+        font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#F2F2EE;
+        text-shadow:0 1px 12px rgba(0,0,0,.55);
+        opacity:0;transform:translateY(4px);
+        transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1);
+      }
+      .proj-card:hover .proj-open-hint,.proj-card:focus-visible .proj-open-hint{opacity:1;transform:none}
+      /* metadados: só tipografia, separados por uma linha fina */
+      .proj-meta{display:block;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
+      .proj-meta-top{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+      .proj-name{
+        display:flex;align-items:baseline;gap:12px;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:clamp(1.35rem,2.2vw,1.9rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:#F2F2EE;
+      }
+      .proj-name .idx{
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:.72em;color:#F2F2EE;opacity:.45;
+        transition:color .5s ease,opacity .5s ease;
+      }
+      .proj-card:hover .proj-name .idx{color:#C4A6E8;opacity:1}
+      .proj-year{flex:none;font-size:14px;color:#71717A}
+      .proj-role{
+        display:block;margin-top:12px;
+        font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#A1A1AA;
+      }
+      .proj-summary{
+        display:block;margin-top:8px;max-width:30rem;
+        font-size:15px;line-height:1.6;color:#A1A1AA;
+      }
+      .proj-empty{margin:0;padding:64px 0;font-size:15px;color:#71717A}
+      /* entrada dos itens ao trocar de filtro */
+      @keyframes pjIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+      .proj-item.pj-anim{animation:pjIn .7s cubic-bezier(.16,1,.3,1) both}
+      /* revelação ao entrar na tela (só com JS ativo; sem JS, tudo visível) */
+      html.pj-on [data-pj]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+      html.pj-on [data-pj].in{opacity:1;transform:none}
+
+      /* ----- drawer lateral de detalhes do projeto ----- */
+      .pdrawer{position:fixed;inset:0;z-index:80;font-family:"Inter",Helvetica,Arial,sans-serif}
+      .pdrawer[hidden]{display:none}
+      .pdrawer-backdrop{
+        position:absolute;inset:0;width:100%;height:100%;cursor:pointer;
+        background:rgba(0,0,0,.6);border:0;padding:0;margin:0;
+        -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+        opacity:0;transition:opacity .4s cubic-bezier(.16,1,.3,1);
+      }
+      .pdrawer.open .pdrawer-backdrop{opacity:1}
+      .pdrawer-panel{
+        position:absolute;right:0;top:0;display:flex;flex-direction:column;
+        width:100%;max-width:42rem;height:100%;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;
+        background:#0C0C0E;color:#F2F2EE;border-left:1px solid rgba(255,255,255,.1);
+        transform:translateX(100%);transition:transform .65s cubic-bezier(.16,1,.3,1);
+      }
+      @media (min-width:640px){.pdrawer-panel{width:92vw}}
+      .pdrawer.open .pdrawer-panel{transform:none}
+      .pdrawer :focus-visible{outline:2px solid #F2F2EE;outline-offset:3px}
+      .pdrawer ::selection{background:#F2F2EE;color:#0C0C0E}
+      .pdrawer-top{
+        display:flex;align-items:center;justify-content:space-between;
+        padding:24px 24px 0;
+      }
+      @media (min-width:640px){.pdrawer-top{padding:32px 36px 0}}
+      .pdrawer-kicker{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#71717A}
+      .pdrawer-close{
+        background:none;border:0;padding:4px;margin:0;cursor:pointer;
+        font-size:28px;line-height:1;color:#F2F2EE;transition:opacity .3s ease;
+      }
+      .pdrawer-close:hover{opacity:.6}
+      .pdrawer-body{padding:32px 24px 48px}
+      @media (min-width:640px){.pdrawer-body{padding:32px 36px 48px}}
+      .pdrawer-title{
+        margin:0;font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:clamp(1.9rem,4vw,2.7rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;
+      }
+      .pdrawer-role{margin:12px 0 0;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#A1A1AA}
+      .pdrawer-client{margin:8px 0 0;font-size:15px;color:#71717A}
+      .pdrawer-sections{margin-top:36px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:28px}
+      .pdrawer-sections h4{margin:0;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#71717A}
+      .pdrawer-sections p{margin:12px 0 0;font-size:15px;line-height:1.7;color:#A1A1AA}
+      .pdrawer-deliv{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+      .pdrawer-deliv li{display:flex;align-items:baseline;gap:12px;font-size:15px;line-height:1.6;color:#A1A1AA}
+      .pdrawer-deliv li::before{content:"—";color:#71717A;flex:none}
+      /* entregáveis em pílulas limpas (v2) */
+      .pdrawer-pills{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+      .pdrawer-pills li{
+        border:1px solid rgba(255,255,255,.1);border-radius:999px;
+        padding:4px 12px;font-size:12px;line-height:1.5;color:#A1A1AA;white-space:nowrap;
+      }
+      /* mídia de abertura do drawer */
+      .pdrawer-cover{
+        position:relative;width:100%;overflow:hidden;
+        border:1px solid rgba(255,255,255,.1);
+        background:linear-gradient(145deg,#141417 0%,#1C1C21 100%);
+      }
+      .pdrawer-cover.a45{aspect-ratio:4/5}
+      .pdrawer-cover.a1610{aspect-ratio:16/10}
+      .pdrawer-cover.a2411{aspect-ratio:24/11}
+      .pdrawer-cover-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      .pdrawer-cover-grid{
+        position:absolute;inset:0;display:block;opacity:.6;
+        background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+        background-size:25% 25%;
+      }
+      .pdrawer-cover-num{
+        position:absolute;right:16px;bottom:-20px;display:block;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:clamp(5rem,12vw,9rem);line-height:1;color:#F2F2EE;opacity:.13;user-select:none;
+      }
+      .pdrawer-cover-label{
+        position:absolute;left:16px;bottom:16px;display:block;max-width:75%;
+        font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1.6;color:#A1A1AA;
+      }
+      .pdrawer-gallery{margin-top:40px;display:flex;flex-direction:column;gap:32px}
+      .pdrawer-gallery-head{
+        margin:0;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#71717A;
+      }
+      .pdrawer-fig-wrap{margin:0}
+      .pdrawer-fig-caption{margin-top:12px;font-size:13px;line-height:1.6;color:#71717A}
+      .pdrawer-fig-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      .pdrawer-fig-label{
+        position:absolute;left:16px;bottom:16px;display:block;max-width:75%;
+        font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.6;color:#A1A1AA;
+      }
+      .pdrawer-fig-num{
+        position:absolute;right:16px;bottom:-18px;display:block;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:clamp(3.5rem,8vw,6rem);line-height:1;color:#F2F2EE;opacity:.13;user-select:none;
+      }
+      .pdrawer-fig{
+        position:relative;margin:0;width:100%;overflow:hidden;
+        border:1px solid rgba(255,255,255,.1);
+        background:linear-gradient(145deg,#141417 0%,#1C1C21 100%);
+      }
+      .pdrawer-fig.a45{aspect-ratio:4/5}
+      .pdrawer-fig.a43{aspect-ratio:4/3}
+      .pdrawer-fig.a11{aspect-ratio:1/1}
+      .pdrawer-fig.a1610{aspect-ratio:16/10}
+      .pdrawer-fig i{
+        position:absolute;inset:0;display:block;opacity:.5;
+        background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);
+        background-size:25% 25%;
+      }
+      .pdrawer-live{
+        display:inline-flex;align-items:center;gap:8px;
+        margin-top:40px;padding:12px 20px;
+        border:1px solid rgba(196,166,232,.55);
+        font-size:15px;font-weight:500;color:#C4A6E8;text-decoration:none;
+        transition:background-color .5s ease,color .5s ease,border-color .5s ease;
+      }
+      .pdrawer-live:hover{background:#C4A6E8;color:#09090B;border-color:#C4A6E8}
+
+      @media (max-width:760px){
+        .proj-cover-num{bottom:-14px}
+      }
+
+      /* ============================================================
+         ETAPA 04 — HABILIDADES & EXPERTISE (componente)
+         Continuidade com a Hero, o Sobre e os Projetos: fundo
+         #09090B, texto #F2F2EE, secundário #A1A1AA, mudo #71717A
+         e filetes de 1px em rgba(255,255,255,.08). Marcador
+         "03 — Habilidades & Expertise"; título "Entre a
+         criatividade e o código" com as palavras em destaque em
+         serifa itálica; split 50/50 entre Comunicação, Social
+         Media & Design e Tecnologia & Desenvolvimento, com
+         divisória vertical fina no desktop; grupos de
+         competências separados por linhas finas; no hover, a
+         coluna em foco ganha contraste e a oposta suaviza
+         (opacity .75). Sem barras de progresso ou porcentagens.
+         ============================================================ */
+      .hab{
+        position:relative;width:100%;overflow:hidden;
+        background:#09090B;color:#F2F2EE;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+        padding:96px 24px;
+      }
+      @media (min-width:768px){.hab{padding:128px 40px}}
+      @media (min-width:1024px){.hab{padding-left:64px;padding-right:64px}}
+      .hab ::selection{background:#F2F2EE;color:#09090B}
+      .hab :focus-visible{outline:2px solid #F2F2EE;outline-offset:3px}
+      .hab-in{max-width:1440px;margin:0 auto;width:100%}
+
+      /* ----- cabeçalho da seção ----- */
+      .hab-head{border-top:1px solid rgba(255,255,255,.08);padding-top:24px}
+      .hab-marker{
+        margin:0;font-size:11px;font-weight:500;letter-spacing:.28em;
+        text-transform:uppercase;color:#71717A;line-height:1.4;
+      }
+      .hab-title{
+        margin:48px 0 0;max-width:56rem;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:3rem;font-weight:600;line-height:.98;letter-spacing:-.02em;color:#F2F2EE;
+      }
+      @media (min-width:768px){.hab-title{margin-top:64px;font-size:4.5rem}}
+      .hab-title em{
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;
+      }
+      .hab-sub{
+        margin:32px 0 0;max-width:32rem;
+        font-size:16px;line-height:1.625;color:#A1A1AA;
+      }
+      @media (min-width:768px){.hab-sub{font-size:18px}}
+
+      /* ----- split 50/50 com divisória vertical fina ----- */
+      .hab-grid{
+        position:relative;margin-top:64px;
+        display:grid;grid-template-columns:1fr;
+      }
+      @media (min-width:768px){
+        .hab-grid{margin-top:96px;grid-template-columns:1fr 1fr}
+        .hab-cell-a{padding-right:48px}
+        .hab-cell-b{border-left:1px solid rgba(255,255,255,.08);padding-left:48px}
+      }
+      @media (min-width:1024px){
+        .hab-cell-a{padding-right:64px}
+        .hab-cell-b{padding-left:64px}
+      }
+      /* no mobile, as colunas empilham com linha horizontal entre elas */
+      .hab-cell-b{border-top:1px solid rgba(255,255,255,.08)}
+      @media (min-width:768px){.hab-cell-b{border-top:0}}
+
+      /* ----- coluna de expertise ----- */
+      .hab-col{
+        position:relative;
+        transition:opacity .7s cubic-bezier(.16,1,.3,1);
+      }
+      /* linha superior da coluna: ganha contraste total no hover/foco */
+      .hab-col::before{
+        content:"";position:absolute;left:0;right:0;top:0;height:1px;
+        background:rgba(255,255,255,.08);
+        transition:background-color .7s cubic-bezier(.16,1,.3,1);
+      }
+      .hab-col:hover::before,.hab-col:focus-within::before{background:#F2F2EE}
+      .hab-cell-b .hab-col{padding-top:56px}
+      @media (min-width:768px){.hab-cell-b .hab-col{padding-top:0}}
+      .hab-col-in{padding-top:32px}
+      @media (min-width:768px){.hab-col-in{padding-top:40px}}
+      /* foco no hover: a coluna oposta reduz a opacidade */
+      .hab-grid:has(.hab-cell-a .hab-col:hover) .hab-cell-b .hab-col,
+      .hab-grid:has(.hab-cell-a .hab-col:focus-within) .hab-cell-b .hab-col{opacity:.75}
+      .hab-grid:has(.hab-cell-b .hab-col:hover) .hab-cell-a .hab-col,
+      .hab-grid:has(.hab-cell-b .hab-col:focus-within) .hab-cell-a .hab-col{opacity:.75}
+      .hab-idx{
+        display:block;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:36px;line-height:1;color:#71717A;
+        transition:color .7s cubic-bezier(.16,1,.3,1);
+      }
+      @media (min-width:768px){.hab-idx{font-size:48px}}
+      .hab-col:hover .hab-idx,.hab-col:focus-within .hab-idx{color:#F2F2EE}
+      .hab-col-title{
+        margin:24px 0 0;max-width:28rem;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:30px;font-weight:600;line-height:1.05;letter-spacing:-.02em;
+        text-transform:uppercase;color:#F2F2EE;
+      }
+      @media (min-width:768px){.hab-col-title{font-size:36px}}
+      .hab-col-summary{
+        margin:20px 0 0;max-width:28rem;
+        font-size:15px;line-height:1.625;color:#A1A1AA;
+      }
+
+      /* ----- grupos de competências, separados por linhas finas ----- */
+      .hab-groups{margin-top:40px;display:flex;flex-direction:column;gap:32px}
+      .hab-group{border-top:1px solid rgba(255,255,255,.08);padding-top:24px}
+      .hab-group h4{
+        margin:0;font-size:11px;font-weight:500;letter-spacing:.22em;
+        text-transform:uppercase;color:#71717A;
+      }
+      .hab-items{margin:16px 0 0;font-size:15px;line-height:1.9;color:#A1A1AA}
+      .hab-items .it{transition:color .5s ease}
+      .hab-items .it:hover{color:#F2F2EE}
+      .hab-items .dot{margin:0 8px;color:#71717A}
+      /* ferramentas e stack em pílulas tipográficas limpas
+         (flex flex-wrap gap-2; px-3 py-1 text-xs, borda fina) */
+      .hab-pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+      .hab-pill{
+        padding:4px 12px;font-size:12px;line-height:1.5;white-space:nowrap;
+        border:1px solid rgba(255,255,255,.1);color:#A1A1AA;
+        transition:border-color .3s ease,color .3s ease;
+      }
+      .hab-pill:hover{border-color:rgba(255,255,255,.3);color:#F2F2EE}
+
+      /* revelação ao entrar na tela (só com JS ativo; sem JS, tudo visível) */
+      html.hab-on [data-hab]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+      html.hab-on [data-hab].in{opacity:1;transform:none}
+
+
+      /* ============================================================
+         ETAPA 05 — EXPERIÊNCIA PROFISSIONAL (componente)
+         Continuidade com a Hero, o Sobre, os Projetos e as
+         Habilidades: fundo #09090B, texto #F2F2EE, secundário
+         #A1A1AA, mudo #71717A e filetes de 1px em
+         rgba(255,255,255,.08). Marcador "04 — Trajetória"; título
+         "Experiência Profissional." com "Profissional." em serifa
+         editorial itálica; lista editorial das três experiências
+         em grid de 12 colunas — número em serifa itálica,
+         organização, área, cargo e descrição — com hover sutil
+         em cada linha (borda ilumina, fundo quase imperceptível,
+         número clareia e o bloco de título desliza 6px) e entrada
+         escalonada ao entrar na tela. Textos exatamente como
+         fornecidos, sem acréscimos.
+         ============================================================ */
+      .exp{
+        position:relative;width:100%;overflow:hidden;
+        background:#09090B;color:#F2F2EE;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+      }
+      .exp ::selection{background:#F2F2EE;color:#09090B}
+      .exp :focus-visible{outline:2px solid #F2F2EE;outline-offset:3px}
+      .exp-in{max-width:1440px;margin:0 auto;width:100%;padding:96px 24px}
+      @media (min-width:768px){.exp-in{padding-left:40px;padding-right:40px}}
+      @media (min-width:1024px){.exp-in{padding:128px 64px}}
+
+      /* ----- cabeçalho da seção ----- */
+      .exp-head-line{
+        display:flex;align-items:center;justify-content:space-between;
+        border-top:1px solid rgba(255,255,255,.08);padding-top:20px;
+      }
+      .exp-marker{
+        margin:0;font-size:11px;font-weight:500;letter-spacing:.22em;
+        text-transform:uppercase;color:#71717A;line-height:1.4;
+      }
+      .exp-title{
+        margin:40px 0 0;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:2.75rem;font-weight:600;line-height:1.02;letter-spacing:-.02em;color:#F2F2EE;
+      }
+      @media (min-width:640px){.exp-title{font-size:3.75rem}}
+      @media (min-width:1024px){.exp-title{margin-top:56px;font-size:4.5rem}}
+      .exp-title em{
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;
+      }
+
+      /* ----- lista editorial de experiências ----- */
+      .exp-list{list-style:none;margin:56px 0 0;padding:0}
+      @media (min-width:1024px){.exp-list{margin-top:80px}}
+      .exp-item{
+        border-top:1px solid rgba(255,255,255,.08);
+        transition:border-color .3s ease,background-color .3s ease;
+      }
+      .exp-item:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
+      .exp-item:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.015)}
+      .exp-row{
+        display:grid;grid-template-columns:repeat(12,1fr);
+        column-gap:24px;row-gap:24px;
+        padding:40px 8px;
+      }
+      @media (min-width:640px){.exp-row{padding-left:12px;padding-right:12px}}
+      @media (min-width:1024px){.exp-row{padding-top:48px;padding-bottom:48px}}
+      /* coluna 1 — número editorial em serifa itálica */
+      .exp-num-wrap{grid-column:span 2}
+      @media (min-width:1024px){.exp-num-wrap{grid-column:span 1}}
+      .exp-num{
+        display:block;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:1.25rem;line-height:1;color:#71717A;
+        transition:color .3s ease;
+      }
+      @media (min-width:768px){.exp-num{font-size:1.5rem}}
+      .exp-item:hover .exp-num{color:#F2F2EE}
+      /* colunas 2–6 — organização + área; desliza 6px no hover */
+      .exp-main{grid-column:span 10;transition:transform .3s ease-out}
+      @media (min-width:1024px){.exp-main{grid-column:span 5}}
+      .exp-item:hover .exp-main{transform:translateX(6px)}
+      .exp-org{
+        margin:0;font-size:11px;font-weight:500;line-height:1.625;
+        letter-spacing:.18em;text-transform:uppercase;color:#71717A;
+      }
+      .exp-area{
+        margin:12px 0 0;max-width:28rem;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:1.5rem;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:#F2F2EE;
+      }
+      @media (min-width:768px){.exp-area{font-size:1.875rem}}
+      /* colunas 7–12 — cargo + descrição */
+      .exp-detail{grid-column:span 12}
+      @media (min-width:768px){.exp-detail{grid-column:3 / span 10}}
+      @media (min-width:1024px){.exp-detail{grid-column:7 / span 6}}
+      .exp-role{
+        margin:0;font-size:.875rem;font-weight:500;line-height:1.625;color:#F2F2EE;
+      }
+      @media (min-width:768px){.exp-role{font-size:1rem}}
+      .exp-desc{
+        margin:0;max-width:36rem;
+        font-size:1rem;line-height:1.625;color:#A1A1AA;
+      }
+      .exp-role + .exp-desc{margin-top:12px}
+      /* itens 02 e 03: sem coluna de detalhe duplicada — o título da
+         área ocupa a grade e o contexto aparece uma única vez,
+         logo abaixo dele, em tom secundário */
+      .exp-main-wide{grid-column:span 10}
+      @media (min-width:1024px){.exp-main-wide{grid-column:span 11}}
+      .exp-context{
+        margin:14px 0 0;max-width:36rem;
+        font-size:15px;line-height:1.625;color:#A1A1AA;
+      }
+
+      /* revelação escalonada ao entrar na tela (só com JS ativo; sem JS, tudo visível) */
+      html.exp-on [data-exp]{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+      html.exp-on [data-exp].in{opacity:1;transform:none}
+
+
+      /* ============================================================
+         ETAPA 06 — FORMAÇÃO & APRENDIZADO (componente)
+         Continuidade com a Hero, o Sobre, os Projetos, as
+         Habilidades e a Experiência: fundo #09090B, texto
+         #F2F2EE, secundário #A1A1AA, mudo #71717A e filetes de
+         1px em rgba(255,255,255,.08). Marcador "05 — Aprendizado
+         Contínuo"; título "Formação & Aprendizado." com
+         "Aprendizado." em serifa editorial itálica e frase de
+         apoio à direita; bloco 01 com a formação acadêmica na
+         UCB como trajetória em andamento e tabela de metadados;
+         bloco 02 com as três frentes de estudo e a nota
+         editorial de próximas formações. Entrada escalonada ao
+         entrar na tela, no mesmo padrão das demais seções.
+         ============================================================ */
+      .form{
+        position:relative;width:100%;overflow:hidden;
+        background:#09090B;color:#F2F2EE;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+      }
+      .form ::selection{background:#F2F2EE;color:#09090B}
+      .form :focus-visible{outline:2px solid #F2F2EE;outline-offset:3px}
+      .form-in{max-width:1440px;margin:0 auto;width:100%;padding:96px 24px}
+      @media (min-width:640px){.form-in{padding-left:40px;padding-right:40px}}
+      @media (min-width:1024px){.form-in{padding:128px 64px}}
+
+      /* ----- cabeçalho da seção ----- */
+      .form-head{border-top:1px solid rgba(255,255,255,.08);padding-top:24px}
+      .form-marker{
+        margin:0;font-size:11px;font-weight:500;letter-spacing:.22em;
+        text-transform:uppercase;color:#71717A;line-height:1.4;
+      }
+      .form-title-row{
+        margin-top:40px;display:grid;grid-template-columns:1fr;gap:32px;
+      }
+      @media (min-width:1024px){
+        .form-title-row{margin-top:56px;grid-template-columns:repeat(12,1fr);gap:40px;align-items:end}
+        .form-title{grid-column:span 7}
+        .form-lede{grid-column:span 5;justify-self:end}
+      }
+      .form-title{
+        margin:0;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:36px;font-weight:700;line-height:1.02;letter-spacing:-.02em;color:#F2F2EE;
+      }
+      @media (min-width:640px){.form-title{font-size:48px}}
+      @media (min-width:1024px){.form-title{font-size:60px}}
+      .form-title em{
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;
+      }
+      .form-lede{
+        margin:0;max-width:28rem;
+        font-size:16px;line-height:1.625;color:#A1A1AA;
+      }
+
+      /* ----- blocos 01 e 02 ----- */
+      .form-block{border-top:1px solid rgba(255,255,255,.08)}
+      .form-block-1{margin-top:64px}
+      @media (min-width:1024px){.form-block-1{margin-top:80px}}
+      .form-block-grid{
+        display:grid;grid-template-columns:1fr;gap:40px;
+        padding:48px 0;
+      }
+      @media (min-width:1024px){
+        .form-block-grid{grid-template-columns:repeat(12,1fr)}
+        .form-side{grid-column:span 4}
+        .form-content{grid-column:span 8}
+      }
+      .form-num{
+        display:block;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:30px;line-height:1;color:#71717A;
+      }
+      .form-side-title{
+        margin:20px 0 0;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F2F2EE;
+      }
+      .form-side-tag{
+        margin:12px 0 0;font-size:13px;line-height:1.625;color:#71717A;
+      }
+
+      /* ----- bloco 01: formação acadêmica ----- */
+      .form-course{
+        margin:0;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#F2F2EE;
+      }
+      @media (min-width:640px){.form-course{font-size:30px}}
+      @media (min-width:1024px){.form-course{font-size:36px}}
+      .form-inst{margin:12px 0 0;font-size:16px;font-weight:500;line-height:1.625;color:rgba(242,242,238,.9)}
+      .form-desc{margin:24px 0 0;max-width:42rem;font-size:16px;line-height:1.625;color:#A1A1AA}
+
+      /* tabela de metadados: 3 colunas separadas por linhas finas, sem caixas */
+      .form-meta{
+        margin:40px 0 0;padding:0;
+        display:grid;grid-template-columns:1fr;
+        border-top:1px solid rgba(255,255,255,.08);
+      }
+      @media (min-width:640px){.form-meta{grid-template-columns:repeat(3,1fr)}}
+      .form-meta > div{padding:20px 0;border-top:1px solid rgba(255,255,255,.08);min-width:0}
+      .form-meta > div:first-child{border-top:0}
+      @media (min-width:640px){
+        .form-meta > div{border-top:0;padding-right:24px}
+        .form-meta > div + div{border-left:1px solid rgba(255,255,255,.08);padding-left:24px}
+      }
+      .form-meta dt{
+        font-size:11px;font-weight:500;letter-spacing:.22em;
+        text-transform:uppercase;color:#71717A;
+      }
+      .form-meta dd{margin:8px 0 0;font-size:14px;line-height:1.625;color:#F2F2EE}
+
+      /* ----- bloco 02: frentes de estudo ----- */
+      .form-fronts{display:grid;grid-template-columns:1fr}
+      @media (min-width:640px){.form-fronts{grid-template-columns:repeat(3,1fr)}}
+      .form-front{
+        border-top:1px solid rgba(255,255,255,.08);
+        padding:24px 0;
+        transition:background-color .5s ease;
+      }
+      .form-front:hover{background:rgba(255,255,255,.015)}
+      @media (min-width:640px){
+        .form-front{border-top:0;padding:8px 24px}
+        .form-front:first-child{padding-left:0}
+        .form-front + .form-front{border-left:1px solid rgba(255,255,255,.08)}
+      }
+      .form-front-tag{
+        margin:0;font-size:11px;font-weight:500;letter-spacing:.22em;
+        text-transform:uppercase;color:#71717A;
+        transition:color .5s ease;
+      }
+      .form-front:hover .form-front-tag{color:#A1A1AA}
+      .form-front h4{
+        margin:16px 0 0;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:#F2F2EE;
+      }
+      .form-front-status{margin:16px 0 0;font-size:13px;line-height:1.625;color:#71717A}
+
+      /* nota editorial: próximas formações */
+      .form-next{
+        margin-top:40px;border:1px dashed rgba(255,255,255,.1);
+        padding:24px;
+      }
+      .form-next h4{
+        margin:0;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F2F2EE;
+      }
+      .form-next p{margin:12px 0 0;max-width:42rem;font-size:14px;line-height:1.625;color:#71717A}
+
+      /* revelação escalonada ao entrar na tela (só com JS ativo; sem JS, tudo visível) */
+      html.form-on [data-form]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+      html.form-on [data-form].in{opacity:1;transform:none}
+
+      /* ============================================================
+         ETAPA 07 — CONTATO & RODAPÉ (componente, Seção 06)
+         Continuidade com todas as seções anteriores: fundo
+         #09090B, texto #F2F2EE, secundários #A1A1AA / #71717A e
+         filetes de 1px em rgba(255,255,255,.08). Marcador
+         "06 — Vamos Conversar"; headline "Vamos criar" em sans
+         pesada + "algo interessante?" em serifa editorial
+         itálica; botão editorial "Entrar em contato →" (mailto)
+         com seta que desliza no hover; botão discreto de copiar
+         e-mail com feedback "Copiado ✓" por 2 segundos; lista
+         editorial de canais (E-mail, LinkedIn e GitHub com handle
+         limpo e seta ↗ animada no hover, configurados pelas props
+         linkedinUrl/githubUrl no topo do script da seção; URL
+         vazia exibe "Em breve"); rodapé com assinatura, copyright e
+         "Voltar ao início ↑" com scroll suave. Entrada escalonada
+         ao entrar na tela, no mesmo padrão das demais seções.
+         ============================================================ */
+      .ctt{
+        position:relative;width:100%;overflow:hidden;
+        background:#09090B;color:#F2F2EE;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+      }
+      .ctt ::selection{background:#F2F2EE;color:#09090B}
+      .ctt :focus-visible{outline:2px solid #F2F2EE;outline-offset:3px}
+      .ctt-in{max-width:1440px;margin:0 auto;width:100%;padding:96px 24px 0}
+      @media (min-width:768px){.ctt-in{padding-left:40px;padding-right:40px}}
+      @media (min-width:1024px){.ctt-in{padding:128px 64px 0}}
+
+      /* ----- cabeçalho da seção ----- */
+      .ctt-head{border-top:1px solid rgba(255,255,255,.08);padding-top:20px}
+      .ctt-marker{
+        margin:0;font-size:11px;font-weight:500;letter-spacing:.22em;
+        text-transform:uppercase;color:#71717A;line-height:1.4;
+      }
+
+      /* ----- bloco de convite principal (grid de 12 colunas) ----- */
+      .ctt-grid{
+        display:grid;grid-template-columns:1fr;gap:56px;
+        padding:64px 0 80px;
+      }
+      @media (min-width:1024px){
+        .ctt-grid{grid-template-columns:repeat(12,1fr);gap:40px}
+        .ctt-left{grid-column:span 7}
+        .ctt-right{grid-column:span 5}
+      }
+      .ctt-title{
+        margin:0;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:2.75rem;font-weight:600;line-height:1.02;letter-spacing:-.02em;color:#F2F2EE;
+      }
+      @media (min-width:640px){.ctt-title{font-size:3.75rem}}
+      @media (min-width:1024px){.ctt-title{font-size:4.5rem}}
+      .ctt-title em{
+        display:block;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:normal;
+      }
+      .ctt-lede{margin:32px 0 0;max-width:28rem;font-size:16px;line-height:1.625;color:#A1A1AA}
+      .ctt-actions{margin-top:40px}
+      .ctt-cta-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:18px 40px}
+      .ctt-cta{
+        display:inline-flex;align-items:baseline;gap:12px;
+        padding-bottom:8px;border-bottom:1px solid #F2F2EE;
+        font-size:16px;font-weight:500;color:#F2F2EE;text-decoration:none;
+      }
+      .ctt-cta .arr{display:inline-block;transition:transform .3s ease-out}
+      .ctt-cta:hover .arr{transform:translateX(6px)}
+      .ctt-cta{transition:border-color .3s ease}
+      .ctt-cta:hover{border-bottom-color:#C4A6E8}
+      /* baixar currículo: mesmo botão editorial, com o detalhe
+         lilás no texto e no filete e a seta descendo no hover */
+      .ctt-cv{color:#C4A6E8;border-bottom-color:rgba(196,166,232,.55)}
+      .ctt-cv:hover{border-bottom-color:#C4A6E8}
+      .ctt-cv:hover .arr{transform:translateY(3px)}
+      .ctt-copy-wrap{margin-top:20px}
+      .ctt-copy{
+        background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+        font-size:14px;line-height:1.625;color:#71717A;
+        transition:color .3s ease;
+      }
+      .ctt-copy:hover{color:#A1A1AA}
+      .ctt-copy .u{
+        color:#A1A1AA;text-decoration:underline;
+        text-decoration-color:rgba(255,255,255,.2);text-underline-offset:4px;
+      }
+      .ctt-copy .done{color:#F2F2EE}
+
+      /* ----- lista editorial de canais ----- */
+      .ctt-row{
+        display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
+        border-top:1px solid rgba(255,255,255,.08);padding:20px 0;
+        text-decoration:none;color:inherit;
+      }
+      .ctt-row:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
+      .ctt-ch-label{display:block;transition:transform .3s ease-out}
+      .ctt-row:hover .ctt-ch-label{transform:translateX(6px)}
+      .ctt-ch-name{
+        display:block;
+        font-family:"Inter Tight","Archivo",Helvetica,Arial,sans-serif;
+        font-size:14px;font-weight:600;letter-spacing:-.01em;color:#F2F2EE;
+      }
+      .ctt-ch-value{display:block;margin-top:4px;font-size:14px;line-height:1.625;color:#A1A1AA;overflow-wrap:anywhere}
+      .ctt-ch-soon{display:block;margin-top:4px;font-size:14px;line-height:1.625;color:#71717A}
+      .ctt-ch-arr{
+        flex:none;font-size:16px;line-height:1;color:#71717A;
+        transition:transform .3s ease-out,color .3s ease-out;
+      }
+      .ctt-row:hover .ctt-ch-arr{transform:translate(2px,-2px);color:#F2F2EE}
+
+      /* ----- rodapé inferior ----- */
+      .ctt-foot{
+        display:flex;flex-direction:column;gap:16px;
+        border-top:1px solid rgba(255,255,255,.08);
+        padding:32px 0 max(32px, env(safe-area-inset-bottom, 0px));
+        font-size:13px;line-height:1.625;color:#71717A;
+      }
+      @media (min-width:768px){
+        .ctt-foot{flex-direction:row;align-items:center;justify-content:space-between;gap:24px}
+      }
+      .ctt-foot p{margin:0}
+      .ctt-sign{color:#A1A1AA}
+      .ctt-top{
+        background:none;border:0;padding:0;margin:0;cursor:pointer;
+        display:inline-flex;align-items:baseline;gap:8px;align-self:flex-start;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+        font-size:13px;line-height:1.625;color:#71717A;text-align:left;
+        transition:color .3s ease;
+      }
+      @media (min-width:768px){.ctt-top{align-self:auto}}
+      .ctt-top:hover{color:#F2F2EE}
+      .ctt-top .arr{display:inline-block;transition:transform .3s ease-out}
+      .ctt-top:hover .arr{transform:translateY(-3px)}
+
+      /* revelação escalonada ao entrar na tela (só com JS ativo; sem JS, tudo visível) */
+      html.ctt-on [data-ctt]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+      html.ctt-on [data-ctt].in{opacity:1;transform:none}
+
+      /* ============================================================
+         ETAPA 08 — ATMOSFERA GLOBAL, MARQUEE E ACABAMENTO
+         Textura grain ultra-sutil sobre toda a página (profundidade
+         tátil de revista impressa), barra de progresso de leitura
+         de 2px em lilás editorial (#C4A6E8) com mola suave no JS,
+         e faixa marquee cinética entre a Hero e o Sobre, alternando
+         sans caixa alta (#A1A1AA) e serifa itálica (#F2F2EE), que
+         pausa no hover. O lilás aparece apenas em micro-detalhes:
+         a palavra em serifa da Hero, o filtro ativo dos projetos
+         e o hover dos links principais.
+         ============================================================ */
+      .grain{
+        position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.03;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size:160px 160px;
+      }
+      .scroll-progress{
+        position:fixed;top:0;left:0;right:0;height:2px;z-index:50;
+        background:#C4A6E8;pointer-events:none;
+        transform:scaleX(0);transform-origin:left center;will-change:transform;
+      }
+
+      /* ----- marquee cinético infinito (Hero -> Sobre) ----- */
+      .marquee{
+        position:relative;width:100%;overflow:hidden;
+        background:#0C0C0F;color:#F2F2EE;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+        border-top:1px solid rgba(255,255,255,.08);
+        border-bottom:1px solid rgba(255,255,255,.08);
+        padding:16px 0;
+      }
+      .marquee-track{
+        display:flex;width:max-content;
+        animation:mqMove 36s linear infinite;will-change:transform;
+      }
+      .marquee:hover .marquee-track{animation-play-state:paused}
+      @keyframes mqMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      .marquee-seq{display:flex;align-items:center;flex:none}
+      .mq-sans{
+        font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+        color:#A1A1AA;white-space:nowrap;
+      }
+      @media (min-width:640px){.mq-sans{font-size:13px}}
+      .mq-serif{
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:1.2rem;line-height:1;color:#F2F2EE;white-space:nowrap;
+      }
+      @media (min-width:640px){.mq-serif{font-size:1.35rem}}
+      .mq-dot{margin:0 26px;font-size:10px;color:#71717A;flex:none}
+      @media (min-width:640px){.mq-dot{margin:0 34px}}
+
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+        .marquee-track{animation:none}
+      }
+
+      /* ============================================================
+         ETAPA 09 — POLIMENTO GLOBAL FINAL
+         Tipografia fluida com clamp() nas headlines monumentais
+         (nenhuma palavra estoura a largura no celular), respiro de
+         âncora (scroll-mt-24) em todas as seções, foco visível em
+         lilás editorial (#C4A6E8) em botões, filtros e links,
+         header da Hero enxuto no mobile e topo do drawer fixo
+         (sticky) com blur para fechar com uma mão.
+         ============================================================ */
+      /* respiro ao navegar por âncora: o título da seção não cola no topo */
+      section[id]{scroll-margin-top:6rem}
+      /* headlines monumentais: tamanho fluido + quebra segura de palavras */
+      .ctt-title{font-size:clamp(2.75rem,8vw,4.5rem);overflow-wrap:break-word}
+      .hab-title{font-size:clamp(2.75rem,7vw,4.5rem);overflow-wrap:break-word}
+      .exp-title{font-size:clamp(2.75rem,7vw,4.5rem);overflow-wrap:break-word}
+      .form-title{font-size:clamp(2.25rem,6vw,3.75rem);overflow-wrap:break-word}
+      .proj-title{font-size:clamp(2.4rem,5.5vw,4.5rem);overflow-wrap:break-word}
+      .sobre-title{font-size:clamp(2rem,4.2vw,3.6rem);overflow-wrap:break-word}
+      .pdrawer-title{font-size:clamp(1.9rem,4vw,2.7rem);overflow-wrap:break-word}
+      .he-name-sans{font-size:clamp(3.4rem,12.5vw,11.5rem);overflow-wrap:break-word}
+      .he-name-serif{font-size:clamp(2.9rem,10.2vw,9.75rem);overflow-wrap:break-word}
+      /* foco visível em lilás editorial nas seções escuras */
+      .he :focus-visible,.sobre :focus-visible,.proj :focus-visible,
+      .hab :focus-visible,.exp :focus-visible,.form :focus-visible,
+      .ctt :focus-visible,.pdrawer :focus-visible{
+        outline:1px solid #C4A6E8;outline-offset:3px;
+      }
+      .proj .proj-card:focus-visible{outline:1px solid #C4A6E8;outline-offset:4px}
+      /* drawer: no mobile ocupa w-full (já é width:100%) e o topo com o
+         botão de fechar fica fixo e acessível durante o scroll interno */
+      .pdrawer-top{
+        position:sticky;top:0;z-index:20;
+        background:rgba(12,12,14,.85);
+        -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+        padding-bottom:16px;
+      }
+      .pdrawer-close{font-size:22px;padding:8px}
+      /* header da Hero no mobile: nome à esquerda, menu compacto à direita,
+         em uma única linha */
+      @media (max-width:480px){
+        .he-head{flex-wrap:nowrap;gap:12px;padding-top:20px}
+        .he-brand{font-size:.66rem;letter-spacing:.12em}
+        .he-nav{gap:16px}
+        .he-roll{font-size:.78rem}
+      }
+
+      /* ============================================================
+         ETAPA 10 — CINEMA BELEZA QUE EMPODERA (Scroll-Driven Cinema)
+         Porto em CSS/JS puro do componente React/Framer Motion:
+         overlay em tela cheia com scroll próprio de 650vh e palco
+         sticky de 100vh. Quatro atos coreografados pelo progresso
+         do scroll (com mola stiffness 110 / damping 28 / mass 0.5
+         no script): Abertura com zoom e tipografia monumental,
+         O Olhar & A Identidade revelado por máscara clip-path para
+         o claro, Galeria Z-Space com parallax multicamada e Do
+         Ensaio ao Social Media com trilho horizontal e créditos.
+         HUD de telemetria: botão Voltar, barra de progresso,
+         indicador lateral de atos clicável e tag técnica.
+         Paleta: preto absoluto #050505, branco #F5F5F7, cinza
+         técnico #71717A e acento lilás #C4A6E8.
+         ============================================================ */
+      .cinema{
+        position:fixed;inset:0;z-index:90;
+        background:#050505;color:#F5F5F7;
+        font-family:"Inter",Helvetica,Arial,sans-serif;
+        --cx-accent:#C4A6E8;
+        opacity:0;transition:opacity .55s cubic-bezier(.16,1,.3,1);
+      }
+      .cinema.is-open{opacity:1}
+      .cinema[hidden]{display:none}
+      .cinema ::selection{background:#F5F5F7;color:#050505}
+      .cinema :focus-visible{outline:1px solid var(--cx-accent);outline-offset:3px}
+      .cx-serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+      .cx-mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+      .cx-display{font-family:"Anton",Impact,sans-serif;font-weight:400}
+
+      /* ----- trilho de scroll 650vh + palco sticky 100vh ----- */
+      .cx-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+      .cx-track{position:relative;height:650vh}
+      .cx-stage{
+        position:sticky;top:0;height:100vh;height:100svh;width:100%;
+        overflow:hidden;background:#050505;
+      }
+      .cx-grain{
+        position:absolute;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+        background-size:160px 160px;
+      }
+      .cx-act{position:absolute;inset:0;pointer-events:none}
+
+      /* ----- quadros de fotografia (foto real ou slot editorial) ----- */
+      .cx-frame{
+        position:relative;overflow:hidden;width:100%;height:100%;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+        padding:24px;text-align:center;
+        border:1px solid rgba(255,255,255,.15);
+        background:linear-gradient(135deg,#1a1a1e,#101013 60%,#050505);color:#71717A;
+      }
+      .cx-frame.on-light{
+        border-color:rgba(0,0,0,.15);
+        background:linear-gradient(135deg,#ffffff,#ececf0 60%,#d9d9de);
+      }
+      .cx-frame img,.cx-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      .cx-hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      .cx-frame .ph-mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+      .cx-frame .ph-cap{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:14px;line-height:1.35;max-width:16ch}
+
+      /* ----- ATO 00 — abertura / trailer ----- */
+      .cx-hero-bg{position:absolute;inset:0;will-change:transform}
+      .cx-hero-media{position:absolute;inset:0;background:linear-gradient(to bottom,#232329,#101013 55%,#050505)}
+      .cx-hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      .cx-hero-cap{
+        position:absolute;left:0;right:0;bottom:7rem;text-align:center;
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+        letter-spacing:.3em;text-transform:uppercase;color:#71717A;
+      }
+      .cx-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+      .cx-hero-grad{position:absolute;inset:0;background:linear-gradient(to top,#050505,transparent 55%,rgba(5,5,5,.6))}
+      .cx-act0-titles{
+        position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+        padding:0 16px;mix-blend-mode:difference;
+      }
+      .cx-act0-title{
+        margin:0;text-align:center;color:#fff;
+        font-family:"Anton",Impact,sans-serif;font-weight:400;
+        font-size:clamp(3.5rem,11vw,10rem);line-height:.85;letter-spacing:-.01em;
+        text-transform:uppercase;overflow-wrap:break-word;will-change:transform;
+      }
+      .cx-act0-tag{
+        position:absolute;bottom:6rem;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+        letter-spacing:.35em;text-transform:uppercase;color:var(--cx-accent);
+      }
+
+      /* ----- MODO PROTÓTIPO EM VÍDEO — nome legível + takes -----
+         HLTI, Empreendedoras P.Norte e Churros (Aureo Churros):
+         Ato 00 com vídeo de navegação ao fundo e o nome do
+         projeto visível e centralizado desde o primeiro instante
+         (o script não o desloca para fora da tela no início),
+         legível sobre qualquer quadro: sem mix-blend, com véu
+         escuro forte atrás da tipografia, sombra de texto e a
+         segunda linha na cor de identidade de cada protótipo
+         (ciano HLTI · rosa Empreendedoras · âmbar Aureo).
+         Os takes entram nas telas seguintes (Atos 01–03), em
+         loop sem som, com quadros na proporção paisagem dos
+         vídeos (16/10), sem corte em retrato. */
+      .cinema.cx-vproto .cx-hero-shade{background:rgba(2,10,18,.58)}
+      .cinema.cx-vproto .cx-hero-grad{
+        background:linear-gradient(to top,rgba(2,10,18,.92),rgba(2,10,18,.25) 45%,rgba(2,10,18,.55));
+      }
+      .cinema.cx-vproto .cx-act0-titles{mix-blend-mode:normal;z-index:2}
+      .cinema.cx-vproto .cx-act0-titles::before{
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:radial-gradient(ellipse 72% 46% at center,rgba(2,10,18,.72) 0%,rgba(2,10,18,.45) 55%,transparent 78%);
+      }
+      .cinema.cx-vproto .cx-act0-title{
+        position:relative;color:#fff;font-size:clamp(3.2rem,10vw,9.5rem);
+        text-shadow:0 2px 34px rgba(0,0,0,.75),0 1px 6px rgba(0,0,0,.8);
+      }
+      .cinema.cx-vproto #cxTitleRight{color:#22D3EE}
+      .cinema.cx-vproto .cx-act0-tag{
+        z-index:2;color:#fff;background:rgba(2,10,18,.72);
+        padding:8px 14px;text-shadow:0 1px 8px rgba(0,0,0,.8);
+      }
+      .cinema.cx-vproto .cx-portrait{aspect-ratio:16/10;max-width:36rem;max-height:none}
+      @media (max-width:767px){.cinema.cx-vproto .cx-portrait{max-height:34vh}}
+      .cinema.cx-vproto .cx-gal-side{width:29%;max-width:24rem}
+      .cinema.cx-vproto .cx-gal-side .cx-frame{aspect-ratio:16/10}
+      .cinema.cx-vproto .cx-gal-center{width:88%}
+      @media (min-width:640px){.cinema.cx-vproto .cx-gal-center{width:64%}}
+      @media (min-width:768px){.cinema.cx-vproto .cx-gal-center{width:50%}}
+      .cinema.cx-vproto .cx-gal-center .cx-frame{aspect-ratio:16/10}
+      .cinema.cx-vproto .cx-social-item{width:80vw}
+      @media (min-width:640px){.cinema.cx-vproto .cx-social-item{width:400px}}
+      @media (min-width:768px){.cinema.cx-vproto .cx-social-item{width:460px}}
+      .cinema.cx-vproto .cx-social-item .cx-frame{aspect-ratio:16/10}
+      /* Empreendedoras P.Norte: véu ameixa + segunda linha rosa;
+         título longo (EMPREENDEDORAS) em corpo menor para caber
+         inteiro no celular sem corte nas bordas */
+      /* o site da demo já é quase preto: véu mais leve para o
+         vídeo da entrada continuar visível atrás do nome */
+      .cinema.cx-emp .cx-hero-shade{background:rgba(18,4,24,.30)}
+      .cinema.cx-emp .cx-hero-grad{
+        background:linear-gradient(to top,rgba(18,4,24,.88),rgba(18,4,24,.10) 45%,rgba(18,4,24,.35));
+      }
+      .cinema.cx-emp .cx-act0-titles::before{
+        background:radial-gradient(ellipse 72% 46% at center,rgba(18,4,24,.55) 0%,rgba(18,4,24,.30) 55%,transparent 78%);
+      }
+      .cinema.cx-emp .cx-act0-title{font-size:clamp(2.3rem,9vw,8.5rem)}
+      .cinema.cx-emp #cxTitleRight{color:#F472B6}
+      .cinema.cx-emp .cx-act0-tag{background:rgba(18,4,24,.72)}
+      /* Aureo Churros: véu marrom quente + segunda linha âmbar */
+      .cinema.cx-churros .cx-hero-shade{background:rgba(43,22,8,.55)}
+      .cinema.cx-churros .cx-hero-grad{
+        background:linear-gradient(to top,rgba(43,22,8,.92),rgba(43,22,8,.25) 45%,rgba(43,22,8,.55));
+      }
+      .cinema.cx-churros .cx-act0-titles::before{
+        background:radial-gradient(ellipse 72% 46% at center,rgba(43,22,8,.72) 0%,rgba(43,22,8,.45) 55%,transparent 78%);
+      }
+      .cinema.cx-churros #cxTitleRight{color:#F5B544}
+      .cinema.cx-churros .cx-act0-tag{background:rgba(43,22,8,.72)}
+      /* Boa Vizinhança — página Beleza que Empodera: entrada com o
+         nome legível desde o primeiro instante sobre o vídeo de
+         navegação da página (véu ameixa escuro, sem mix-blend,
+         sombra de texto; segunda linha no magenta da identidade do
+         projeto). Título longo em corpo menor para caber inteiro no
+         celular. Quadros 16/10 dos takes vêm do modo vídeo (cx-vproto). */
+      .cinema.cx-bv .cx-hero-shade{background:rgba(24,4,18,.62)}
+      .cinema.cx-bv .cx-hero-grad{
+        background:linear-gradient(to top,rgba(24,4,18,.94),rgba(24,4,18,.30) 45%,rgba(24,4,18,.58));
+      }
+      .cinema.cx-bv .cx-act0-titles{mix-blend-mode:normal;z-index:2}
+      .cinema.cx-bv .cx-act0-titles::before{
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:radial-gradient(ellipse 74% 48% at center,rgba(24,4,18,.74) 0%,rgba(24,4,18,.46) 55%,transparent 78%);
+      }
+      .cinema.cx-bv .cx-act0-title{
+        position:relative;color:#fff;font-size:clamp(1.85rem,7.6vw,7.75rem);
+        text-shadow:0 2px 34px rgba(0,0,0,.75),0 1px 6px rgba(0,0,0,.8);
+      }
+      .cinema.cx-bv #cxTitleRight{color:#F06BA8}
+      .cinema.cx-bv .cx-act0-tag{
+        z-index:2;color:#fff;background:rgba(24,4,18,.74);
+        padding:8px 14px;text-shadow:0 1px 8px rgba(0,0,0,.8);
+      }
+
+      /* ----- ATO 01 — o olhar & a identidade (claro, clip-path) ----- */
+      .cx-act1{background:#F5F5F7;color:#050505;will-change:clip-path,opacity}
+      .cx-watermark{
+        position:absolute;top:50%;left:0;margin:0;white-space:nowrap;pointer-events:none;
+        font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;
+        font-size:clamp(6rem,22vw,20rem);color:rgba(5,5,5,.06);will-change:transform;
+      }
+      .cx-act1-grid{
+        position:relative;z-index:2;max-width:80rem;margin:0 auto;height:100%;
+        display:grid;grid-template-columns:1fr;align-items:center;gap:20px;
+        padding:84px 24px 32px;
+      }
+      @media (min-width:768px){.cx-act1-grid{grid-template-columns:1fr 1fr;gap:32px;padding-left:40px;padding-right:40px}}
+      .cx-kicker{
+        margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;
+        letter-spacing:.3em;text-transform:uppercase;color:var(--cx-accent);line-height:1.6;
+      }
+      .cx-act-title{
+        margin:20px 0 0;font-family:"Anton",Impact,sans-serif;font-weight:400;
+        font-size:clamp(2rem,5vw,4.25rem);line-height:.92;letter-spacing:-.01em;
+        text-transform:uppercase;overflow-wrap:break-word;
+      }
+      .cx-act-title .cx-serif{text-transform:none;letter-spacing:0}
+      .cx-act1-text{will-change:transform,opacity}
+      .cx-act1-body{margin:24px 0 0;max-width:28rem;font-size:16px;line-height:1.65;color:#3F3F46}
+      @media (min-width:768px){.cx-act1-body{font-size:18px}}
+      /* descrição em mais de um parágrafo (texto oficial repartido
+         entre Beleza que Empodera e Boa Vizinhança) */
+      .cx-act1-body span{display:block}
+      .cx-act1-body span + span{margin-top:14px}
+      /* Ato 01 do Beleza: dois parágrafos do texto oficial cabem
+         inteiros ao lado do retrato, sem corte no celular */
+      .cinema.cx-beleza .cx-act-title{font-size:clamp(1.65rem,3.6vw,3.4rem)}
+      .cinema.cx-beleza .cx-act1-body{max-width:30rem;font-size:15px;line-height:1.55}
+      @media (min-width:768px){.cinema.cx-beleza .cx-act1-body{font-size:17px;line-height:1.6}}
+      @media (max-width:767px){
+        .cinema.cx-beleza .cx-act1-grid{gap:14px;padding-top:72px}
+        .cinema.cx-beleza .cx-act1-cap{margin-top:16px}
+        .cinema.cx-beleza .cx-portrait{max-height:22vh}
+      }
+      @media (max-width:767px) and (max-height:700px){
+        .cinema.cx-beleza .cx-act1-body{font-size:14px;line-height:1.5}
+        .cinema.cx-beleza .cx-portrait{max-height:16vh}
+      }
+      .cx-act1-cap{
+        margin:32px 0 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+        letter-spacing:.25em;text-transform:uppercase;color:#71717A;
+      }
+      .cx-portrait{position:relative;width:100%;max-width:28rem;margin:0 auto;aspect-ratio:3/4;max-height:72vh;will-change:transform}
+      @media (max-width:767px){.cx-portrait{aspect-ratio:16/10;max-height:30vh}}
+
+      /* ----- ATO 02 — galeria em profundidade / Z-space ----- */
+      .cx-act2{background:#050505;will-change:opacity}
+      .cx-act2-kicker{position:absolute;left:24px;top:84px;z-index:20;margin:0}
+      @media (min-width:768px){.cx-act2-kicker{left:40px}}
+      .cx-act2-stage{
+        position:relative;max-width:80rem;margin:0 auto;height:100%;
+        display:flex;align-items:center;justify-content:center;padding:0 16px;
+      }
+      @media (min-width:768px){.cx-act2-stage{padding:0 40px}}
+      .cx-gal-side{position:absolute;top:50%;width:24%;max-width:20rem;display:none;will-change:transform}
+      @media (min-width:768px){.cx-gal-side{display:block}}
+      .cx-gal-side.left{left:2%}
+      .cx-gal-side.right{right:2%}
+      .cx-gal-side .cx-frame{aspect-ratio:3/4;height:auto;opacity:.8}
+      .cx-gal-center{position:relative;z-index:10;width:72%;max-width:32rem;will-change:transform}
+      @media (min-width:640px){.cx-gal-center{width:52%}}
+      @media (min-width:768px){.cx-gal-center{width:38%}}
+      .cx-gal-center .cx-frame{aspect-ratio:3/4;height:auto;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+      .cx-quote{
+        position:absolute;left:16px;right:16px;bottom:10%;z-index:20;margin:0;
+        text-align:center;pointer-events:none;mix-blend-mode:difference;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:clamp(1.5rem,3.5vw,2.25rem);line-height:1.3;color:#F5F5F7;will-change:transform,opacity;
+      }
+
+      /* ----- ATO 03 — do ensaio ao social media ----- */
+      .cx-act3{background:#050505;will-change:opacity}
+      .cx-act3-grid{
+        max-width:80rem;margin:0 auto;height:100%;
+        display:grid;grid-template-columns:1fr;align-items:center;gap:24px;
+        padding:84px 24px 32px;
+      }
+      @media (min-width:768px){.cx-act3-grid{grid-template-columns:1fr 1.6fr;gap:32px;padding-left:40px;padding-right:40px}}
+      .cx-act3-body{margin:24px 0 0;max-width:28rem;font-size:16px;line-height:1.65;color:#A1A1AA}
+      @media (min-width:768px){.cx-act3-body{font-size:18px}}
+      /* entregáveis do showcase em pílulas limpas */
+      .cx-deliv{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+      .cx-deliv li{
+        border:1px solid rgba(255,255,255,.15);padding:4px 12px;
+        font-size:12px;line-height:1.5;color:#A1A1AA;white-space:nowrap;
+      }
+      .cx-social-clip{overflow:hidden;min-width:0}
+      .cx-social-track{display:flex;gap:16px;width:max-content;will-change:transform}
+      @media (min-width:768px){.cx-social-track{gap:24px}}
+      .cx-social-item{width:62vw;flex:none;margin:0}
+      @media (min-width:640px){.cx-social-item{width:280px}}
+      @media (min-width:768px){.cx-social-item{width:320px}}
+      .cx-social-item .cx-frame{aspect-ratio:4/5;height:auto}
+      .cx-social-cap{
+        margin:12px 0 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+        letter-spacing:.25em;text-transform:uppercase;color:#71717A;
+      }
+
+      /* ----- créditos & ficha técnica (0.95–1.00) ----- */
+      .cx-credits{
+        position:absolute;inset:0;z-index:30;
+        display:flex;align-items:center;justify-content:center;
+        background:#050505;padding:24px;will-change:transform,opacity;
+      }
+      .cx-credits-in{text-align:center;max-width:100%}
+      .cx-credits-kicker{
+        margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;
+        letter-spacing:.35em;text-transform:uppercase;color:var(--cx-accent);
+      }
+      .cx-credits-title{
+        margin:24px 0 0;font-family:"Anton",Impact,sans-serif;font-weight:400;
+        font-size:clamp(2.25rem,7vw,6rem);line-height:.9;letter-spacing:-.01em;
+        text-transform:uppercase;overflow-wrap:break-word;
+      }
+      .cx-credits-dl{
+        margin:40px auto 0;max-width:36rem;display:grid;grid-template-columns:1fr;gap:16px;
+        text-align:left;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;
+        letter-spacing:.2em;text-transform:uppercase;color:#A1A1AA;
+      }
+      @media (min-width:640px){.cx-credits-dl{grid-template-columns:repeat(3,1fr)}}
+      .cx-credits-dl dt{color:#71717A}
+      .cx-credits-dl dd{margin:4px 0 0;color:#F5F5F7}
+      .cx-credits-dl dd.plain{text-transform:none;letter-spacing:0;font-family:"Inter",Helvetica,Arial,sans-serif;font-size:14px}
+      .cx-credits-context{
+        margin:24px 0 0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;
+        font-size:18px;line-height:1.5;color:#A1A1AA;
+      }
+      .cx-credits-actions{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+      /* contribuições + áreas de atuação nos créditos (Beleza que
+         Empodera e Boa Vizinhança, cada um com a sua parte do texto
+         oficial): lista legível em duas colunas no desktop e uma no
+         celular; com o bloco ligado, os créditos rolam por dentro
+         para nada ficar cortado em telas baixas */
+      .cx-credits-detail{margin:28px auto 0;max-width:44rem;text-align:left;border-top:1px solid rgba(255,255,255,.12);padding-top:24px}
+      .cx-credits-detail[hidden]{display:none}
+      .cx-credits-detail h3{
+        margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;
+        letter-spacing:.25em;text-transform:uppercase;color:#F5F5F7;line-height:1.6;
+      }
+      .cx-credits-detail ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:8px 32px}
+      @media (min-width:640px){.cx-credits-detail ul{grid-template-columns:1fr 1fr}}
+      .cx-credits-detail li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.55;color:#D4D4D8}
+      .cx-credits-detail li::before{content:"—";position:absolute;left:0;color:var(--cx-accent)}
+      .cx-credits-areas{margin:20px 0 0;font-size:14.5px;line-height:1.6;color:#A1A1AA}
+      .cx-credits-areas strong{color:#F5F5F7;font-weight:600}
+      .cinema.cx-credits-detail-on .cx-credits{
+        overflow-y:auto;align-items:flex-start;overscroll-behavior:contain;
+        padding:84px 24px max(56px, env(safe-area-inset-bottom, 0px));
+      }
+      .cinema.cx-credits-detail-on .cx-credits-in{margin:0 auto;width:100%;max-width:52rem}
+      .cinema.cx-credits-detail-on .cx-credits-title{font-size:clamp(2rem,5vw,3.75rem)}
+      .cinema.cx-credits-detail-on .cx-credits-dl{margin-top:28px}
+      .cinema.cx-credits-detail-on .cx-credits-actions{margin-top:32px}
+      .cinema.cx-credits-detail-on.cx-beleza .cx-bz-logo-credits{height:52px;margin-top:22px}
+      @media (min-width:768px){.cinema.cx-credits-detail-on.cx-beleza .cx-bz-logo-credits{height:60px}}
+      .cx-btn{
+        background:none;cursor:pointer;margin:0;
+        border:1px solid rgba(255,255,255,.25);padding:12px 24px;
+        font-family:"Inter",Helvetica,Arial,sans-serif;font-size:14px;color:#F5F5F7;
+        transition:border-color .3s ease,color .3s ease,background-color .3s ease;
+      }
+      .cx-btn:hover{border-color:var(--cx-accent);color:var(--cx-accent)}
+      .cx-btn-solid{background:#F5F5F7;border-color:#F5F5F7;color:#050505;font-weight:600}
+      .cx-btn-solid:hover{background:var(--cx-accent);border-color:var(--cx-accent);color:#fff}
+      .cx-btn-live{
+        display:inline-flex;align-items:center;text-decoration:none;
+        border:1px solid var(--cx-accent);color:var(--cx-accent);
+      }
+      /* sem liveUrl o botão some de verdade (o display acima
+         venceria o [hidden] do navegador) */
+      .cx-btn-live[hidden]{display:none}
+      .cx-btn-live:hover{background:var(--cx-accent);color:#fff;border-color:var(--cx-accent)}
+
+      /* ============================================================
+         MODO BELEZA — 40 FOTOGRAFIAS (trilho de 800vh)
+         Quando o cinema abre o Beleza que Empodera, o motor troca
+         para a coreografia das 40 fotos: Ato 01 ganha os quadros
+         complementares #03/#04, o Ato 02 vira a parede fotográfica
+         de 3 colunas em parallax cruzado (#05–#16), o Ato 03 vira a
+         folha de contato em duas faixas contrárias (#17–#40) e
+         qualquer foto abre o lightbox de inspeção.
+         ============================================================ */
+      .cinema.cx-beleza .cx-track{height:800vh}
+      /* lilás do site sobre o Ato 01 claro: tom fechado para o
+         kicker continuar legível; no botão sólido, texto ameixa
+         escuro sobre o lilás claro do hover */
+      .cinema.cx-beleza .cx-act1 .cx-kicker{color:#7A4FB5}
+      .cinema.cx-beleza .cx-btn-solid:hover{color:#1E1033}
+
+      .cx-bz-hero-hit{display:none}
+      .cinema.cx-beleza .cx-bz-hero-hit{
+        display:block;position:absolute;inset:0;z-index:5;
+        background:none;border:0;margin:0;padding:0;cursor:pointer;
+      }
+
+      /* ----- logo oficial do Beleza que Empodera -----
+         Ato 00: a logo oficial substitui a tipografia monumental.
+         Primeira camada da abertura: colagem-mosaico em tela cheia
+         com as 40 fotografias do ensaio (folha de contato gerada a
+         partir das 40 fotos; variante por proporção da tela via
+         <picture>: 8×5 paisagem (16/9 e 16/10), 8×5 quase quadrada,
+         5×8 retrato e
+         4×10 celular alto — retratos ancorados em center 15% para
+         não cortar rostos) com a logo em suas cores originais
+         (preto e magenta) por cima, totalmente nítida e centralizada
+         desde o primeiro instante. A legibilidade vem de um véu
+         claro em faixa horizontal suave atrás da logo — sem mancha
+         artificial, sem círculo esbranquiçado e sem brilho/blur.
+         Conforme o scroll avança (0.00–0.18), a logo desliza
+         suavemente e esta camada da colagem se abre por máscara
+         cinematográfica (clip-path, aplicada pelo script em
+         updateBeleza), revelando por baixo a fotografia real do
+         ensaio em tela cheia e alta nitidez, na transição fluida
+         para o Ato 01. */
+      .cx-bz-logo-wrap{display:none}
+      .cinema.cx-beleza .cx-bz-logo-wrap{
+        display:flex;position:absolute;inset:0;z-index:4;
+        align-items:center;justify-content:center;
+        padding:0 20px;pointer-events:none;
+        background:#F5F5F7;will-change:clip-path;
+      }
+      .cx-bz-collage{position:absolute;inset:0;display:block}
+      .cx-bz-collage img{
+        position:absolute;inset:0;width:100%;height:100%;
+        object-fit:cover;object-position:center;display:block;
+      }
+      /* véu: faixa central para a logo + reforço discreto nas bordas
+         superior/inferior para o HUD e a tag do Ato 00 continuarem
+         legíveis sobre a colagem, sem apagar as fotos */
+      .cx-bz-collage-veil{
+        position:absolute;inset:0;display:block;pointer-events:none;
+        background:linear-gradient(to bottom,
+          rgba(245,245,247,.62) 0%,rgba(245,245,247,.22) 12%,
+          rgba(245,245,247,.20) 24%,
+          rgba(245,245,247,.66) 38%,rgba(245,245,247,.66) 62%,
+          rgba(245,245,247,.20) 76%,rgba(245,245,247,.30) 88%,
+          rgba(245,245,247,.62) 100%);
+      }
+      @media (max-aspect-ratio: 1/1){
+        /* tela em retrato: a logo ocupa menos altura — faixa mais estreita */
+        .cx-bz-collage-veil{
+          background:linear-gradient(to bottom,
+            rgba(245,245,247,.62) 0%,rgba(245,245,247,.22) 10%,
+            rgba(245,245,247,.20) 32%,
+            rgba(245,245,247,.66) 42%,rgba(245,245,247,.66) 58%,
+            rgba(245,245,247,.20) 68%,rgba(245,245,247,.30) 90%,
+            rgba(245,245,247,.62) 100%);
+        }
+      }
+      .cx-bz-logo-hero{
+        position:relative;z-index:1;
+        display:block;width:clamp(260px,45vw,560px);height:auto;object-fit:contain;
+        will-change:transform,opacity;
+      }
+      /* no modo Beleza, os textos gigantes do Ato 00 saem por completo */
+      .cinema.cx-beleza .cx-act0-titles{display:none}
+      /* fotografia revelada pela máscara: sem escurecimento — nitidez total */
+      .cinema.cx-beleza .cx-hero-shade{background:transparent}
+      .cinema.cx-beleza .cx-hero-grad{background:transparent}
+      /* foto revelada no Ato 00 (beleza-15.jpg): horizontal bem
+         iluminada — sempre centrada para não cortar rostos */
+      .cinema.cx-beleza .cx-hero-media img{object-position:center}
+      /* texto discreto inferior sobre a colagem com véu claro: cor
+         escura, acima da camada da colagem e sem interceptar o
+         clique do Ato 00 */
+      .cinema.cx-beleza .cx-act0-tag{color:#111113;will-change:opacity;z-index:6;pointer-events:none}
+      .cx-bz-logo-credits{display:none}
+      .cinema.cx-beleza .cx-bz-logo-credits{
+        display:block;margin:30px auto 0;height:64px;width:auto;
+        object-fit:contain;
+      }
+      @media (min-width:768px){
+        .cinema.cx-beleza .cx-bz-logo-credits{height:80px}
+      }
+
+      /* ----- fotos clicáveis (todos os atos do modo Beleza) ----- */
+      .cx-bz-photo{
+        position:relative;display:block;padding:0;margin:0;border:0;flex:none;
+        background:#101013;cursor:pointer;overflow:hidden;
+      }
+      .cx-bz-photo img{width:100%;height:100%;object-fit:cover;display:block}
+      .cx-bz-num{
+        position:absolute;left:10px;bottom:10px;z-index:2;
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+        letter-spacing:.2em;color:#fff;background:rgba(5,5,5,.65);
+        padding:4px 8px;opacity:0;transform:translateY(4px);
+        transition:opacity .35s ease,transform .35s ease;pointer-events:none;
+      }
+
+      /* ----- ATO 01 Beleza — retrato principal + quadros #03/#04 ----- */
+      .cx-bz1-visual{position:relative;width:100%}
+      .cx-bz1-minis{display:none}
+      .cinema.cx-beleza .cx-bz1-minis{display:block;position:absolute;inset:0;pointer-events:none;will-change:transform,opacity}
+      .cx-bz1-minis .cx-bz-photo{
+        position:absolute;pointer-events:auto;aspect-ratio:3/4;height:auto;
+        border:4px solid #F5F5F7;box-shadow:0 24px 60px rgba(5,5,5,.35);
+      }
+      .cx-bz1-minis .cx-bz-photo:first-child{width:34%;left:-2%;bottom:0}
+      .cx-bz1-minis .cx-bz-photo:last-child{width:28%;right:-1%;top:-2%}
+      @media (max-width:767px){
+        .cx-bz1-minis .cx-bz-photo:first-child{width:30%;left:0}
+        .cx-bz1-minis .cx-bz-photo:last-child{width:25%;right:0}
+      }
+
+      /* ----- ATO 02 Beleza — parede fotográfica Z-space (3 colunas) ----- */
+      .cx-bz2{display:none}
+      .cinema.cx-beleza .cx-act2-stage{display:none}
+      .cinema.cx-beleza .cx-bz2{
+        display:grid;position:absolute;inset:0;
+        grid-template-columns:1fr 1.18fr 1fr;gap:14px;
+        padding:104px 20px 48px;align-items:start;
+      }
+      @media (min-width:768px){.cinema.cx-beleza .cx-bz2{padding-left:40px;padding-right:40px;gap:18px}}
+      .cx-bz2-col{display:flex;flex-direction:column;gap:14px;will-change:transform}
+      @media (min-width:768px){.cx-bz2-col{gap:18px}}
+      .cx-bz2 .cx-bz-photo{height:36vh;width:100%}
+      .cx-bz2-quote{
+        position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+        padding:24px;pointer-events:none;will-change:opacity;
+      }
+      .cx-bz2-quote p{
+        margin:0;max-width:34ch;text-align:center;
+        font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+        font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.3;color:#F5F5F7;
+        background:radial-gradient(ellipse at center,rgba(5,5,5,.72) 0%,rgba(5,5,5,.45) 55%,transparent 78%);
+        padding:48px 40px;
+      }
+
+      /* ----- ATO 03 Beleza — folha de contato, duas faixas contrárias ----- */
+      .cx-bz3{display:none}
+      .cinema.cx-beleza .cx-act3-grid{display:none}
+      .cinema.cx-beleza .cx-bz3{
+        display:flex;flex-direction:column;justify-content:center;gap:20px;
+        position:absolute;inset:0;padding:96px 0 56px;overflow:hidden;
+      }
+      .cx-bz3-kicker{padding:0 20px}
+      @media (min-width:768px){.cx-bz3-kicker{padding:0 40px}}
+      .cx-bz3-strip{display:flex;gap:14px;width:max-content;will-change:transform;padding:0 20px}
+      .cx-bz3 .cx-bz-photo{height:29vh;aspect-ratio:3/4;width:auto;transition:transform .45s ease,box-shadow .45s ease}
+      .cx-bz3 .cx-bz-photo img{
+        filter:saturate(.55) contrast(1.08);
+        transition:filter .45s ease;
+      }
+      .cx-bz3 .cx-bz-photo:hover img,.cx-bz3 .cx-bz-photo:focus-visible img{filter:none}
+      /* a elevação escala o quadro inteiro (a foto continua inteira, sem corte) */
+      .cx-bz3 .cx-bz-photo:hover,.cx-bz3 .cx-bz-photo:focus-visible{transform:scale(1.05);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+      .cx-bz3 .cx-bz-photo:hover .cx-bz-num,.cx-bz3 .cx-bz-photo:focus-visible .cx-bz-num{opacity:1;transform:translateY(0)}
+      .cx-bz3-hint{
+        margin:0;padding:0 20px;
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+        letter-spacing:.25em;text-transform:uppercase;color:#71717A;
+      }
+      @media (min-width:768px){.cx-bz3-hint{padding:0 40px}}
+
+      /* ----- ENQUADRAMENTO POR ORIENTAÇÃO REAL (modo Beleza) -----
+         Cada foto é dimensionada pela proporção real do arquivo:
+         paisagem 1280×960 / 4032×3024 → quadro 4/3 · retrato
+         960×1280 / 3120×4160 → quadro 3/4 · retrato estreito
+         924×1280 → quadro 231/320 · quadrada 1254×1254 → quadro 1/1.
+         Com o quadro na mesma proporção, object-cover não corta nada;
+         onde o quadro não pode acompanhar a proporção (retrato
+         principal do Ato 01 no mobile), entra object-contain. */
+      .cinema.cx-beleza #cxAct1Media img{object-fit:cover;object-position:center 15%}
+      /* retratos nunca cortam o rosto/olhos no topo: enquadramento
+         object-cover ancorado em center 15% em todas as fotografias
+         de retrato do ensaio (quadros dos Atos 01, 02 e 03) */
+      .cinema.cx-beleza .cx-bz-photo.is-portrait img,
+      .cinema.cx-beleza .cx-bz-photo.is-portrait-slim img{object-position:center 15%}
+      .cinema.cx-beleza .cx-bz1-minis .cx-bz-photo.is-landscape{aspect-ratio:4/3;width:40%}
+      @media (max-width:767px){.cinema.cx-beleza .cx-bz1-minis .cx-bz-photo.is-landscape{width:34%}}
+      .cinema.cx-beleza .cx-bz2 .cx-bz-photo.is-portrait{
+        width:min(100%,27vh);height:auto;aspect-ratio:3/4;align-self:center;
+      }
+      .cinema.cx-beleza .cx-bz2 .cx-bz-photo.is-portrait-slim{
+        width:min(100%,calc(36vh * 231 / 320));height:auto;aspect-ratio:231/320;align-self:center;
+      }
+      .cinema.cx-beleza .cx-bz2 .cx-bz-photo.is-landscape{width:100%;height:auto;aspect-ratio:4/3}
+      .cinema.cx-beleza .cx-bz3 .cx-bz-photo.is-landscape{aspect-ratio:4/3}
+      .cinema.cx-beleza .cx-bz3 .cx-bz-photo.is-portrait-slim{aspect-ratio:231/320}
+      .cinema.cx-beleza .cx-bz3 .cx-bz-photo.is-square{aspect-ratio:1/1}
+
+      /* ----- LIGHTBOX — inspeção em alta resolução ----- */
+      .cx-lightbox{
+        position:absolute;inset:0;z-index:80;
+        background:rgba(0,0,0,.95);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+        display:flex;align-items:center;justify-content:center;
+      }
+      .cx-lightbox[hidden]{display:none}
+      .cx-lightbox img{max-width:92vw;max-height:86vh;object-fit:contain;display:block;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+      .cx-lb-count{
+        position:absolute;top:22px;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;
+        letter-spacing:.3em;text-transform:uppercase;color:#F5F5F7;
+      }
+      .cx-lb-btn{
+        position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;
+        width:48px;height:48px;margin:0;padding:0;cursor:pointer;
+        background:rgba(5,5,5,.4);border:1px solid rgba(255,255,255,.25);color:#F5F5F7;
+        font-size:18px;line-height:1;transition:border-color .3s ease,color .3s ease;
+      }
+      .cx-lb-btn:hover{border-color:var(--cx-accent);color:var(--cx-accent)}
+      .cx-lb-close{top:16px;right:16px}
+      .cx-lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+      .cx-lb-next{right:12px;top:50%;transform:translateY(-50%)}
+      @media (min-width:768px){.cx-lb-prev{left:24px}.cx-lb-next{right:24px}}
+
+      /* ----- HUD de telemetria ----- */
+      .cx-hud-top{
+        position:absolute;top:0;left:0;right:0;z-index:50;
+        display:flex;align-items:flex-start;justify-content:space-between;
+        padding:20px;pointer-events:none;
+      }
+      @media (min-width:768px){.cx-hud-top{padding:32px}}
+      .cx-back{
+        pointer-events:auto;background:none;border:0;margin:0;padding:0;cursor:pointer;
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;
+        letter-spacing:.25em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;
+        transition:opacity .3s ease;
+      }
+      .cx-back:hover{opacity:.7}
+      .cx-telemetry{display:none;width:10rem;padding-top:8px}
+      @media (min-width:640px){.cx-telemetry{display:block}}
+      .cx-telemetry-track{height:1px;width:100%;background:rgba(255,255,255,.25);mix-blend-mode:difference}
+      .cx-telemetry-fill{height:1px;background:var(--cx-accent);transform:scaleX(0);transform-origin:left center;will-change:transform}
+      .cx-acts-nav{
+        position:absolute;right:20px;top:50%;transform:translateY(-50%);z-index:50;
+        display:flex;flex-direction:column;gap:20px;
+      }
+      @media (min-width:768px){.cx-acts-nav{right:32px}}
+      .cx-act-btn{
+        display:flex;align-items:center;justify-content:flex-end;gap:12px;
+        background:none;border:0;margin:0;padding:0;cursor:pointer;
+      }
+      .cx-act-btn .num{
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;
+        color:rgba(255,255,255,.6);mix-blend-mode:difference;transition:color .3s ease;
+      }
+      .cx-act-btn:hover .num{color:#fff}
+      .cx-act-btn .line{
+        display:block;height:1px;width:20px;background:rgba(255,255,255,.5);
+        transition:width .5s cubic-bezier(.16,1,.3,1),background-color .5s ease;
+      }
+      .cx-act-btn:hover .line{width:32px;background:#fff}
+      .cx-act-btn.is-active .num{color:var(--cx-accent);mix-blend-mode:normal}
+      .cx-act-btn.is-active .line{width:48px;background:var(--cx-accent)}
+      .cx-tag{
+        position:absolute;bottom:20px;left:20px;z-index:50;margin:0;
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+        letter-spacing:.25em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;
+        max-width:60vw;
+      }
+      @media (min-width:768px){.cx-tag{bottom:32px;left:32px}}
+      .cx-act-indicator{
+        position:absolute;bottom:20px;right:20px;z-index:50;margin:0;display:none;
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+        letter-spacing:.25em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;
+      }
+      @media (min-width:640px){.cx-act-indicator{display:block}}
+      @media (min-width:768px){.cx-act-indicator{bottom:32px;right:32px}}
+
+      /* ============================================================
+         ETAPA 11 — REVISÃO MOBILE COMPLETA (360–430px)
+         Só telas estreitas: desktop e identidade intactos.
+         Hero sem vazio morto e com alvos de toque de 44px,
+         personagem sem cobrir texto/link, seções com respiro
+         proporcional, filtros/botões tocáveis e, no cinema,
+         HUD legível sobre qualquer fundo (o mix-blend sumia
+         sobre os atos claros e a colagem), navegação de atos
+         sem cobrir títulos/textos e tag sem quebrar em 3 linhas
+         sobre as fotos.
+         ============================================================ */
+      @media (max-width:767px){
+        html,body{overflow-x:clip}
+        img,video{max-width:100%}
+
+        /* ----- Hero ----- */
+        .he-head{padding:14px 20px 0;gap:14px}
+        .he-brand{font-size:.64rem;letter-spacing:.1em;padding:14px 0;margin:-14px 0}
+        .he-nav{gap:18px}
+        .he-roll{height:44px;line-height:44px;font-size:.8rem}
+        .he-roll .rl{height:44px;line-height:44px}
+        .he-roll .rl.dup{top:44px}
+        .he-roll:hover .rl,.he-roll:focus-visible .rl{transform:translateY(-44px)}
+        /* headline no centro do espaço livre, não colada na base
+           com meio ecrã vazio por cima */
+        .he-main{justify-content:center;padding:24px 20px 28px}
+        .he-name-sans{font-size:13.2vw}
+        .he-name-serif{font-size:10.8vw}
+        .he-line-2{padding-left:7vw}
+        .he-foot{margin:0 20px}
+        .he-foot-in{gap:20px;padding-top:22px}
+        .he-lede{max-width:calc(100% - 138px);font-size:.94rem}
+        .he-cta{padding:14px 0 12px}
+        .he-char{bottom:78px;right:2px;width:min(40vw,152px)}
+        .marquee{padding:14px 0}
+
+        /* ----- Sobre ----- */
+        .sobre{padding:64px 20px}
+        .sobre-main{margin-top:36px;gap:28px}
+        .sobre-portrait{left:0;width:100%;max-width:330px}
+        .sobre-title{font-size:2rem;max-width:none}
+        .sobre-paras{margin-top:28px;gap:18px}
+        .sobre-areas{margin-top:56px}
+        .sobre-area{padding:24px 0}
+        .sobre-area p{max-width:none}
+
+        /* ----- Projetos ----- */
+        .proj{padding:64px 20px}
+        .proj-title-row{margin-top:36px;gap:20px}
+        .proj-filters{gap:4px 22px}
+        .proj-filter{min-height:44px;padding:12px 2px;font-size:14px}
+        .proj-grid{margin-top:36px;gap:52px}
+        .proj-tag{right:10px;top:10px;font-size:11px;padding:4px 9px;max-width:calc(100% - 20px);white-space:normal;text-align:right}
+        .proj-cover-label{left:12px;bottom:12px;max-width:calc(100% - 24px);letter-spacing:.12em}
+        .proj-open-hint{right:12px;bottom:12px;opacity:1;transform:none;background:rgba(5,5,5,.55);padding:6px 9px}
+        .proj-cover--beleza .proj-open-hint,.proj-cover--churros .proj-open-hint,.proj-cover--boaviz .proj-open-hint{padding:6px 9px}
+        .proj-meta{margin-top:18px;padding-top:16px}
+        .proj-meta-top{gap:14px}
+        .proj-name{font-size:1.3rem;min-width:0}
+        .pdrawer-close{min-width:44px;min-height:44px}
+
+        /* ----- Habilidades / Experiência / Formação ----- */
+        .hab{padding:64px 20px}
+        .hab-title{margin-top:36px}
+        .hab-col-title{font-size:27px;overflow-wrap:break-word}
+        .hab-pill{padding:7px 12px}
+        .exp-in{padding:64px 20px}
+        .exp-list{margin-top:40px}
+        .exp-row{padding:32px 0;column-gap:14px;row-gap:16px}
+        .exp-area{font-size:1.35rem}
+        .form-in{padding:64px 20px}
+        .form-title-row{margin-top:32px;gap:20px}
+        .form-block-1{margin-top:48px}
+        .form-block-grid{gap:24px;padding:36px 0}
+        .form-meta{margin-top:28px}
+        .form-meta > div{padding:16px 0}
+        .form-next{padding:20px}
+
+        /* ----- Contato ----- */
+        .ctt-in{padding:64px 20px 0}
+        .ctt-grid{gap:44px;padding:48px 0 56px}
+        .ctt-title{font-size:2.6rem}
+        .ctt-lede{margin-top:24px}
+        .ctt-actions{margin-top:28px}
+        .ctt-cta-row{gap:8px 32px}
+        .ctt-cta{min-height:48px;align-items:center;padding:10px 0}
+        .ctt-copy-wrap{margin-top:12px}
+        .ctt-copy{min-height:44px;padding:10px 0;overflow-wrap:anywhere}
+        .ctt-row{padding:18px 0;min-height:64px}
+        .ctt-top{min-height:44px;align-items:center;padding:10px 0}
+
+        /* ----- Cinema: HUD legível e tocável ----- */
+        .cx-hud-top{padding:14px 16px}
+        .cx-back{
+          mix-blend-mode:normal;color:#F5F5F7;background:rgba(5,5,5,.72);
+          border:1px solid rgba(255,255,255,.28);padding:13px 14px;
+          font-size:11px;letter-spacing:.18em;min-height:44px;
+          -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+        }
+        .cx-tag{
+          mix-blend-mode:normal;left:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));
+          max-width:calc(100vw - 32px);font-size:9px;letter-spacing:.18em;line-height:1.7;
+          background:rgba(5,5,5,.62);padding:7px 10px;
+          -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+        }
+        /* atos: faixa compacta encostada à direita, sem linhas
+           longas atravessando título e texto */
+        .cx-acts-nav{right:10px;gap:6px;background:rgba(5,5,5,.45);padding:6px 8px;border-radius:999px}
+        .cx-act-btn{min-height:36px;gap:7px;padding:4px 2px}
+        .cx-act-btn .num{mix-blend-mode:normal;color:rgba(255,255,255,.85)}
+        .cx-act-btn .line{width:12px}
+        .cx-act-btn:hover .line{width:16px}
+        .cx-act-btn.is-active .line{width:22px}
+        .cx-act0-titles{padding:0 52px 0 20px}
+        .cx-act0-title{font-size:clamp(2.6rem,12vw,4rem)}
+        .cinema.cx-emp .cx-act0-title{font-size:8.6vw}
+        .cinema.cx-bv .cx-act0-title{font-size:6.9vw}
+        .cx-act0-tag{bottom:7.5rem;font-size:9px;letter-spacing:.24em;max-width:calc(100vw - 40px);text-align:center}
+        .cx-kicker{letter-spacing:.22em;font-size:10px}
+        .cx-act1-grid{padding:84px 20px 76px;gap:16px}
+        .cx-act-title{font-size:1.9rem;margin-top:14px}
+        .cx-act1-body{margin-top:16px;font-size:15px;line-height:1.6}
+        .cx-act1-cap{margin-top:18px;letter-spacing:.16em;line-height:1.8}
+        .cx-watermark{font-size:24vw;opacity:.55}
+        .cx-act2-kicker{left:20px;top:76px;max-width:calc(100vw - 96px);background:rgba(5,5,5,.55);padding:6px 8px}
+        .cx-act2-stage{padding:0 44px 0 16px}
+        .cx-quote{left:20px;right:52px;bottom:12%}
+        .cx-act3-grid{padding:84px 20px 76px;gap:18px}
+        .cx-deliv li{white-space:normal}
+        .cx-social-item{width:74vw}
+        .cinema.cx-beleza .cx-bz2{padding:92px 16px 84px;gap:10px}
+        .cx-bz2-col{gap:10px}
+        .cx-bz2-quote{padding:20px 52px 20px 20px}
+        .cx-bz2-quote p{font-size:1.45rem;padding:36px 18px}
+        .cinema.cx-beleza .cx-bz3{padding:88px 0 84px;gap:16px}
+        .cx-bz3-kicker{padding:0 20px;max-width:calc(100vw - 40px)}
+        .cx-bz3-strip{padding:0 16px;gap:10px}
+        .cx-bz3 .cx-bz-photo{height:26vh}
+        .cx-bz3-hint{padding:0 20px;letter-spacing:.16em;line-height:1.8}
+        .cx-credits{padding:84px 20px 84px}
+        .cx-credits-title{font-size:2.2rem}
+        .cx-credits-dl{margin-top:28px;gap:14px;letter-spacing:.12em}
+        .cx-credits-dl dd{overflow-wrap:anywhere}
+        .cx-credits-actions{gap:12px}
+        .cx-btn{min-height:48px;padding:13px 20px}
+        .cx-lb-btn{width:48px;height:48px}
+        .cx-lb-prev{left:8px}
+        .cx-lb-next{right:8px}
+      }
+      @media (max-width:380px){
+        .he-brand{font-size:.6rem;letter-spacing:.07em}
+        .he-nav{gap:14px}
+        .he-roll{font-size:.76rem}
+        .he-lede{max-width:calc(100% - 126px)}
+        .he-char{width:min(38vw,140px)}
+        .ctt-cta-row{flex-direction:column;align-items:flex-start;gap:4px}
+      }
+
+    
